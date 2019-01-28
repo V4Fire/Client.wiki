@@ -151,3 +151,69 @@ export default class bExample extends iBlock {
   a!: number;
 }
 ```
+
+## Наблюдение за свойством
+
+Декоратор `@field` позволяет добавлять обработчики на изменение свойства с помощью параметра `watch`. Параметр может принимать названия метода, который вызовется при изменении свойства (также можно указать массив названий). 
+При вызове методы получат 2 аргумента: новое и старое значение свойства.
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field({watch: 'onAChange'})
+  a: number = 1;
+
+  onAChange(value: number, oldValue: number) {
+    console.log(value, oldValue);
+  }
+}
+```
+
+Также, возможно сразу добавить функцию или массив функций, как обработчики изменения свойства. В отличии от вызова метода такая функция получит первым параметром ссылку на экземпляр класса, а 2-м и 3-м новое и старое значение соответственно.
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field({watch: (o, value, oldValue) => console.log(value, oldValue)})
+  a: number = 1;
+}
+```
+
+Параметры наблюдения можно настраивать передав объект как значение параметра `watch` (массив объектов также поддерживается):
+
+```
+{
+  // Если true, то обработчик будет также вызван при первичной инициализации свойства
+  immediate?: boolean;
+
+  // Если true, то наблюдение будет также идти за внутренней структурой объекта
+  deep?: boolean;
+
+  // Если false, то функции обработчику не будут передаваться аргументы
+  provideArgs?: boolean;
+
+  // Название метода обработчика или ссылка на функцию
+  fn: string | Function;
+}
+```
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field({watch: {
+    immediate: true, 
+    field: (o, value, oldValue) => console.log(value, oldValue)
+  }})
+
+  a: number = 1;
+}
+```
