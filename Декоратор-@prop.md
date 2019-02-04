@@ -64,6 +64,21 @@ export default class bExample extends iBlock {
 }
 ```
 
+## Кастомная валидация
+
+По мимо указания типа данных декоратор `@prop` поддерживает кастомную валидацию значения параметра. Для этого нужно задать функцию валидатор как свойство `validator`. Функция принимает значение параметра и возвращает `true/false`.
+
+```ts
+import iBlock, { component, prop } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @prop({type: Number, validator: (v) => v > 10})
+  a?: number;
+}
+```
+
 ## Наблюдение за свойством
 
 Декоратор `@prop` может принимать параметр `watch`, по [аналогии с `@field`](https://github.com/V4Fire/Client/wiki/%D0%94%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80-@field#%D0%9D%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0-%D1%81%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE%D0%BC).
