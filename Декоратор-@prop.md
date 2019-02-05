@@ -171,7 +171,7 @@ export default class bInput extends iBlock {
   @prop(String)
   valueProp: string = '';
 
-  @prop({
+  @field({
     type: String,
     init: (o) => o.link()
   })
