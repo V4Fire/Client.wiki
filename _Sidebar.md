@@ -9,3 +9,7 @@
 1. [Декоратор @system](https://github.com/V4Fire/Client/wiki/%D0%94%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80-@system)
 
 1. [Демоны](https://github.com/V4Fire/Client/wiki/%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%8B)
+
+## Возможности
+
+1. [Проведение экспериментов](https://github.com/V4Fire/Client/wiki/A-B-эксперименты)
