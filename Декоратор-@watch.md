@@ -1,0 +1,56 @@
+Декоратор `@watch` добавляется к методам компонента и задает события при которых данный метод будет вызываться. Например, у нас есть некоторое наблюдаемое свойство, и нам нужно, чтобы при его изменении срабатывала некоторая логика:
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  i?: number;
+
+  // Функция будет вызываться каждый раз при изменении параметра i
+  @watch('i')
+  logI(value, oldValue) {
+    console.log(`this.i was changed: ${value} (old value: ${oldValue})`);
+  }
+
+  // Каждые пол секунды увеличиваем значение i
+  created() {
+    super.created();
+    this.async.setInterval(() => this.i++, 500);
+  }
+}
+```
+
+По умолчанию, вызываемый метод будет получать параметры события, т.е. для изменения наблюдаемого свойства будут передано новое и старое значение и т.д..
+
+## Наблюдение событий
+
+Помимо изменений свойств декоратор `@watch` позволяет привязываться к различными событиям, например,
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  i?: number;
+
+  // Метод будет вызываться каждый раз,
+  // когда компонент будет испускать событие success
+  @watch(':success')
+  onSuccess(component, e) {
+    console.log('Success!', e.status);
+  }
+
+  // Метод будет вызываться по клику на узел компонента:
+  // символ ? в начале события означает, что событие должно быть добавлено,
+  // когда компонент получает хук mounted
+  @watch('?$el:click')
+  onClick() {
+    this.emit('success', {status: 200});
+  }
+}
+```
