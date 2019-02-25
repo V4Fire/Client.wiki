@@ -35,9 +35,6 @@ export * from 'super/i-block/i-block';
 
 @component()
 export default class bExample extends iBlock {
-  @field()
-  i?: number;
-
   // Метод будет вызываться каждый раз,
   // когда компонент будет испускать событие success
   @watch(':success')
@@ -51,6 +48,26 @@ export default class bExample extends iBlock {
   @watch('?$el:click')
   onClick() {
     this.emit('success', {status: 200});
+  }
+}
+```
+
+Синтаксис имени события такой: `[хук][источник]:событие`. По умолчанию источник событий - это сам компонент, т.е. слушаются события, которые испускаются через `emit`. Хук, на котором добавляются обработчики, по умолчанию равен `created`, но если в начале добавить символ:
+
+* `!` - событие будет добавлено на `beforeCreate`;
+* `?` - событие будет добавлено на `mounted`.
+
+В качестве источника можно использоваться любые свойства компонента, например, `rootEvent` или `parentEvent`. Также допускается использовать глобальные идентификаторы, например, `document` или `window`.
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @watch('!document:click')
+  onClick() {
+    this.emit('Click!');
   }
 }
 ```
