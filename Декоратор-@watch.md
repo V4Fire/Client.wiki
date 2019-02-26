@@ -71,3 +71,63 @@ export default class bExample extends iBlock {
   }
 }
 ```
+
+## Дополнительные параметры
+
+Декоратор `@watch` может принимать объект с параметрами наблюдения:
+
+```ts
+{
+  // Имя наблюдаемого свойства или событие
+  field: string;
+
+  // Если true, то обработчик будет также вызван при первичной инициализации свойства
+  // (только для наблюдаемых свойств)
+  immediate?: boolean;
+
+  // Если true, то наблюдение будет также идти за внутренней структурой объекта
+  // (только для наблюдаемых свойств)
+  deep?: boolean;
+
+  // Если false, то функции обработчику не будут передаваться аргументы
+  provideArgs?: boolean;
+
+  // Если true, то событие или изменение свойства будет обработано только один раз
+  single?: boolean;
+
+  // Функция обертка
+  wrapper?: (ctx, fn) => Function;
+}
+```
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  // Клик будет обработан только один раз
+  @watch({field: 'document:click', single: true})
+  onClick() {
+    this.emit('Click!');
+  }
+}
+```
+
+### Делегирование событий DOM
+
+Параметр `wrapper` удобно использовать для делегирования DOM событий, например,
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  // Делегируем клик по документу элементу button
+  @watch({field: 'document:click', wrapper: (ctx, fn) => ctx.delegateElement('button', fn)})
+  onClick() {
+    this.emit('Click!');
+  }
+}
+```
