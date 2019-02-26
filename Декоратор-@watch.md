@@ -125,7 +125,11 @@ export * from 'super/i-block/i-block';
 @component()
 export default class bExample extends iBlock {
   // Делегируем клик по документу элементу button
-  @watch({field: 'document:click', wrapper: (ctx, fn) => ctx.delegateElement('button', fn)})
+  @watch({
+    field: 'document:click', 
+    wrapper: (ctx, fn) => ctx.delegateElement('button', fn)
+  })
+
   onClick() {
     this.emit('Click!');
   }
