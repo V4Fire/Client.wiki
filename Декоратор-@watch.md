@@ -133,7 +133,7 @@ export default class bExample extends iBlock {
   single?: boolean;
 
   // Функция обертка
-  wrapper?: (ctx, fn) => Function;
+  wrapper?: (ctx: this, fn: Function) => Function;
 }
 ```
 
