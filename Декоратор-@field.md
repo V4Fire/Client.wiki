@@ -200,8 +200,8 @@ export default class bExample extends iBlock {
   // Если false, то функции обработчику не будут передаваться аргументы
   provideArgs?: boolean;
 
-  // Название метода обработчика или ссылка на функцию
-  fn: string | Function;
+  // Название вызываемого метода или функция
+  fn: string | ((ctx: this, value: unknown, oldValue: unknown) => void);
 }
 ```
 
