@@ -37,7 +37,7 @@ export default class bExample extends iBlock {
   i?: number;
 
   // Или можно задать функцию
-  @watch((ctx, value, oldValue) => {
+  @watch((o, value, oldValue) => {
     console.log(`this.j was changed: ${value} (old value: ${oldValue})`);
   })
 
@@ -164,7 +164,7 @@ export default class bExample extends iBlock {
   // Делегируем клик по документу элементу button
   @watch({
     field: 'document:click', 
-    wrapper: (ctx, fn) => ctx.delegateElement('button', fn)
+    wrapper: (o, fn) => o.delegateElement('button', fn)
   })
 
   onClick() {
