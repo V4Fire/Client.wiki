@@ -191,6 +191,9 @@ export default class bExample extends iBlock {
 
 ```ts
 {
+  // Название вызываемого метода или функция
+  fn: string | ((ctx: this, value: unknown, oldValue: unknown) => void);
+
   // Если true, то обработчик будет также вызван при первичной инициализации свойства
   immediate?: boolean;
 
@@ -200,8 +203,8 @@ export default class bExample extends iBlock {
   // Если false, то функции обработчику не будут передаваться аргументы
   provideArgs?: boolean;
 
-  // Название вызываемого метода или функция
-  fn: string | ((ctx: this, value: unknown, oldValue: unknown) => void);
+  // Если true, то событие или изменение свойства будет обработано только один раз
+  single?: boolean;
 }
 ```
 
