@@ -207,7 +207,7 @@ export default class bExample extends iBlock {
 
 ## group
 
-Параметр `group` позволяет задать строковую метку для любых потоков (не обязательного одного типа), а затем использовать методы очистки или приостановки по заданной группе.
+Параметр `group` позволяет задать строковую метку для любых потоков (не обязательного одного типа), а затем использовать методы очистки или приостановки по заданной группе. Это удобно для логического связывания потоков, например, логика Drag&Drop навешивает на элемент события: `mousedown`, `mouseup`, `mousemove`, `touchstart`, `touchend`, `touchmove` - их можно обьеденить в группу, и потом использовать для очистки.
 
 ```ts
 import iBlock, { component, field, system } from 'super/i-block/i-block';
@@ -219,6 +219,33 @@ export default class bExample extends iBlock {
     this.async.setTimeout(() => console.log(1), 500, {group: 'foo'});
     this.async.setImmediate(() => console.log(2), {group: 'foo'});
     this.async.clearAll({group: 'foo'});
+  }
+}
+```
+
+### label вместе с group
+
+Когда параметр `label` используется вместе с `group`, то его действие применяется только для потоков одного типа и одной группы.
+
+```ts
+import symbolGenerator from 'core/symbol';
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+export const
+  $$ = symbolGenerator();
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise, group: '1'})
+      .then((r) => console.log(r));
+
+    this.async.promise(Promise.resolve(2), {label: $$.promise, group: '2'})
+      .then((r) => console.log(r));
+
+    // 1
+    // 2
   }
 }
 ```
