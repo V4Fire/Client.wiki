@@ -204,3 +204,21 @@ export default class bExample extends iBlock {
   }
 }
 ```
+
+## group
+
+Параметр `group` позволяет задать строковую метку для любых потоков (не обязательного одного типа), а затем использовать методы очистки или приостановки по заданной группе.
+
+```ts
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {group: 'foo'});
+    this.async.setImmediate(() => console.log(2), {group: 'foo'});
+    this.async.clearAll({group: 'foo'});
+  }
+}
+```
