@@ -67,3 +67,64 @@ export default class bExample extends iBlock {
 }
 ```
 
+Как видите использование Async сводится к использованию одной из готовых оберток под нужное действие: `setTimeout`, `setInterval`, `request` и т.д.. Помимо основных параметров специфичных для каждого из методов, любой из Async методов обладает рядом необязательных параметров, которые дают более полный контроль за происходящим.
+
+```ts
+{
+  label?: string | symbol;
+  group?: string;
+  join?: boolean | 'replace';
+}
+```
+
+## label
+
+С параметром `label` мы уже работали в предыдущем примере: он позволяет помечать асинхронное действие (далее поток) специальной меткой и если до момента завершения потока будет попытка установить новый поток с такой же меткой, то старый поток будет уничтожен. При этом следует отметить, что различные по типу потоки регистрируются в отдельных песочницах, т.е. одинаковая метка в `setTimeout` не может отменить обработчик события. Хорошей практикой считается использование символов для задания меток, т.к. это помогает избежать ситуации, когда мы случайно используем одну метку в дочернем и родительском компоненте для разных по смыслу, но одинаковых по типу потоков. В V4 есть специальной модуль для удобной генерации символов:
+
+```
+import symbolGenerator from 'core/symbol';
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+// На всякий случай экспортируем объект символов,
+// чтобы иметь возможность использования в дочернем компоненте
+// (хотя это нужно крайне редко)
+export const
+  $$ = symbolGenerator();
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  i: number = 0;
+
+  onScroll() {
+    console.log('Scroll...');
+  }
+
+  mounted() {
+    this.async.setInterval(() => { this.i++; }, 1e3, {
+      // При первом обращении к свойству будет сгенерирован символ,
+      // который будет возвращаться для всех последующих обращениях
+      label: $$.incI
+    });
+
+    this.async.on(document, 'scroll', this.onScroll, {
+      label: $$.onScroll
+    });
+  }
+}
+```
+
+### Типы потоков
+
+* proxy (метод `proxy`)
+* promise (метод `promise`)
+* request (метод `request`)
+* idleCallback (метод `requestIdleCallback`, `idle`)
+* timeout (метод `setTimeout`, `sleep`)
+* interval (метод `setInterval`)
+* immediate (метод `setImmediate`, `nextTick`)
+* worker (метод `worker`)
+* eventListener (метод `on`, 'dnd')
+* animationFrame (метод `requestAsimationFrame`, `animationFrame`)
+ 
