@@ -249,3 +249,63 @@ export default class bExample extends iBlock {
   }
 }
 ```
+
+## Очистка событий
+
+У каждого метода регистрации потока есть метод для очистки, например, `setTimeout` / `clearTimeout` и т.д.. Также есть универсальный метод `clearAll`, который по умолчанию очищает все зарегистрированные потоки всех типов.
+
+### Очистка по идентификатору
+
+Все методы регистрации значение, которое можно использовать для точечной очистки, например,
+
+```ts
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    const id1 = this.async.setTimeout(() => console.log(1), 500);
+    this.async.clearTimeout(id);
+
+    const id2 = this.async.setImmediate(() => console.log(2));
+    this.async.clearAll(id2);
+  }
+}
+```
+
+### Очистка по label
+
+Метку `label` также можно использовать для очистки событий: при этом если использовать `clearAll` и `label`, то удаляться потоки всех типов с заданной меткой. Также можно использовать `group` для сужения поиска.
+
+```ts
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {label: 'foo'});
+    this.async.setImmediate(() => console.log(2), {label: 'foo'});
+    this.async.clearAll({label: 'foo'});
+  }
+}
+```
+
+### Очистка по group
+
+По аналогии с `label` группы могут также использоваться для удаления сразу множества потоков. Также при указании группы можно использовать регулярное выражения и удалять сразу несколько групп подходящих под условие.
+
+```ts
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {group: 'foo:timer'});
+    this.async.setImmediate(() => console.log(2), {group: 'foo:immediate'});
+    this.async.clearAll({group: /foo/});
+  }
+}
+```
