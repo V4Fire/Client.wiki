@@ -79,9 +79,9 @@ export default class bExample extends iBlock {
 
 ## label
 
-С параметром `label` мы уже работали в предыдущем примере: он позволяет помечать асинхронное действие (далее поток) специальной меткой и если до момента завершения потока будет попытка установить новый поток с такой же меткой, то старый поток будет уничтожен. При этом следует отметить, что различные по типу потоки регистрируются в отдельных песочницах, т.е. одинаковая метка в `setTimeout` не может отменить обработчик события. Хорошей практикой считается использование символов для задания меток, т.к. это помогает избежать ситуации, когда мы случайно используем одну метку в дочернем и родительском компоненте для разных по смыслу, но одинаковых по типу потоков. В V4 есть специальной модуль для удобной генерации символов:
+С параметром `label` мы уже работали в предыдущем примере: он позволяет помечать асинхронное действие (далее поток) специальной меткой и если до момента завершения потока будет попытка установить новый поток с такой же меткой, то старый поток будет уничтожен (для промисов будете сгенерировано исключение). При этом следует отметить, что различные по типу потоки регистрируются в отдельных песочницах, т.е. одинаковая метка в `setTimeout` не может отменить обработчик события. Хорошей практикой считается использование символов для задания меток, т.к. это помогает избежать ситуации, когда мы случайно используем одну метку в дочернем и родительском компоненте для разных по смыслу, но одинаковых по типу потоков. В V4 есть специальной модуль для удобной генерации символов:
 
-```
+```ts
 import symbolGenerator from 'core/symbol';
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
@@ -127,4 +127,71 @@ export default class bExample extends iBlock {
 * worker (метод `worker`)
 * eventListener (метод `on`, 'dnd')
 * animationFrame (метод `requestAsimationFrame`, `animationFrame`)
- 
+
+## join
+
+Параметр `join` позволяет изменить стратегию работы `label`. По умолчанию старый поток уничтожается, но если задать `join: true`, то старый поток будет сохранен, а новый не будет создан (вместо этого метод вернет ссылку на старый поток). Это особенно полезно при работе с обертками над промисами, т.к. в случае использования меток без `join`, то будет генерироваться исключение:
+
+```ts
+import symbolGenerator from 'core/symbol';
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+export const
+  $$ = symbolGenerator();
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise}).catch(() => console.log('Abort!'));
+    this.async.promise(Promise.resolve(2), {label: $$.promise}).then((r) => console.log(r));
+
+    // Abort!
+    // 2
+  }
+}
+```
+
+При использовании с `join: true`:
+
+```ts
+import symbolGenerator from 'core/symbol';
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+export const
+  $$ = symbolGenerator();
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: true}).then((r) => console.log(r));
+
+    // 1
+    // 1
+  }
+}
+```
+
+Последнее значение `join: 'replace'` работает только для промисов: предыдущий поток будет уничтожен, но вместо генерации исключения промис начнем ссылаться на новый поток:
+
+```ts
+import symbolGenerator from 'core/symbol';
+import iBlock, { component, field, system } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+export const
+  $$ = symbolGenerator();
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: 'replace'}).then((r) => console.log(r));
+
+    // 2
+    // 2
+  }
+}
+```
