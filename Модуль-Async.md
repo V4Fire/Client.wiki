@@ -143,8 +143,11 @@ export const
 @component()
 export default class bExample extends iBlock {
   created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise}).catch(() => console.log('Abort!'));
-    this.async.promise(Promise.resolve(2), {label: $$.promise}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+      .catch(() => console.log('Abort!'));
+
+    this.async.promise(Promise.resolve(2), {label: $$.promise})
+      .then((r) => console.log(r));
 
     // Abort!
     // 2
@@ -165,8 +168,11 @@ export const
 @component()
 export default class bExample extends iBlock {
   created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise}).then((r) => console.log(r));
-    this.async.promise(Promise.resolve(2), {label: $$.promise, join: true}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+      .then((r) => console.log(r));
+
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: true})
+      .then((r) => console.log(r));
 
     // 1
     // 1
@@ -187,8 +193,11 @@ export const
 @component()
 export default class bExample extends iBlock {
   created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise}).then((r) => console.log(r));
-    this.async.promise(Promise.resolve(2), {label: $$.promise, join: 'replace'}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+      .then((r) => console.log(r));
+
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: 'replace'})
+      .then((r) => console.log(r));
 
     // 2
     // 2
