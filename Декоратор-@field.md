@@ -205,6 +205,11 @@ export default class bExample extends iBlock {
 
   // Если true, то событие или изменение свойства будет обработано только один раз
   single?: boolean;
+
+  // Параметры Async
+  group?: string;
+  label?: string | symbol;
+  join: boolean | 'replace';
 }
 ```
 
