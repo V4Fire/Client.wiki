@@ -382,7 +382,9 @@ export * from 'super/i-block/i-block';
 export default class bExample extends iBlock {
   created() {
     // Этот промис зарезолвится только после 500мс
-    this.async.promise(Promise.resolve(1), {group: 'promise'}).then((r) => console.log(r));
+    this.async.promise(Promise.resolve(1), {group: 'promise'})
+      .then((r) => console.log(r));
+
     this.async.suspendPromise({group: 'promise'});
     this.async.setTimeout(() => this.async.unsuspendPromise({group: 'promise'}), 500)
   }
