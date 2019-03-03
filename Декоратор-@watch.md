@@ -134,6 +134,11 @@ export default class bExample extends iBlock {
 
   // Функция обертка
   wrapper?: (ctx: this, fn: Function) => Function;
+
+  // Параметры Async
+  group?: string;
+  label?: string | symbol;
+  join: boolean | 'replace';
 }
 ```
 
