@@ -399,7 +399,7 @@ export default class bExample extends iBlock {
 
 Как уже говорилось ранее, все наследники iBlock имеют свойство `async`, которое содержит экземпляр Async. Также при вызове деструктора компонента будет вызван `clearAll`. На события жизненного цикла компонента deactivated и activated автоматически добавлена логика с заглушением (для всех не промисов, кроме тех, у кого в названии группы есть `:suspend`) и приостановкой (для всех промисов). Все источники событий `parentEvent`, `rootEvent`, `localEvent` и т.д. упакованы в Async обертки и могут принимать параметры `group`, `label` и т.д.. Кроме того, в Async упакованы и собственные события компонента (`on`, `off`, `once`). Многие методы и декораторы также имеют интеграцию, например, декоратор `@watch`:
 
-```
+```ts
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
