@@ -493,7 +493,9 @@ export * from 'super/i-block/i-block';
 @component()
 export default class bExample extends iBlock {
   mounted() {
-    window.onmessage = this.async.proxy((e) => console.log('Message: ', e), {single: false});
+    window.onmessage = this.async.proxy((e) => console.log('Message: ', e), {
+      single: false
+    });
   }
 }
 ```
