@@ -456,7 +456,44 @@ export default class bExample extends iBlock {
   async mounted() {
     // Промис зарезолвится, когда в DOM дереве появится элемент foo:
     // интервал проверки 50 мс
-    await this.async.wait(() => this.block.element('foo'), {delay: 50, label: 'waitFoo'});
+    await this.async.wait(() => this.block.element('foo'), {
+      delay: 50, 
+      label: 'waitFoo'
+    });
+  }
+}
+```
+
+### Универсальная обертка для функций
+
+В Async есть универсальная обертка `proxy`, которая подходит для упаковывания любых функций, например,
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  mounted() {
+    const img = new Image();
+    img.onload = this.async.proxy(() => console.log('Image loaded!'));
+    img.src = 'foo.jpg';
+  }
+}
+```
+
+Если вызаваемая функция принимает некоторые аргументы, то они будут переданы в проксируемую функцию.
+
+Обертка может принимать расширенный набор параметров, как и API таймеров, а также еще один дополнительный параметр: `single`. Если указать его в `false`, то проксируемая функция сможет вызываться несколько раз (по умолчанию функция может вызываться только один раз).
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  mounted() {
+    window.onmessage = this.async.proxy((e) => console.log('Message: ', e), {single: false});
   }
 }
 ```
