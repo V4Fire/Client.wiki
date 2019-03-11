@@ -426,7 +426,7 @@ export interface AsyncCb<T extends object = Async> {
 
 {
   onClear?: AsyncCb | AsyncCb[];
-  onMerge?: AsyncCb | AsyncCb[]
+  onMerge?: AsyncCb | AsyncCb[];
 }
 ```
 
