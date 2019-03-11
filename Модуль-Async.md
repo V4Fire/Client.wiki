@@ -118,15 +118,15 @@ export default class bExample extends iBlock {
 ### Типы потоков
 
 * proxy (метод `proxy`)
-* promise (метод `promise`)
+* promise (методы `promise`, `sleep`, `wait`, `nextTick`, `idle`, `animationFrame`, `promisifyOnce`)
 * request (метод `request`)
-* idleCallback (метод `requestIdleCallback`, `idle`)
-* timeout (метод `setTimeout`, `sleep`)
-* interval (метод `setInterval`, `wait`)
-* immediate (метод `setImmediate`, `nextTick`)
+* idleCallback (метод `requestIdleCallback`)
+* timeout (метод `setTimeout`)
+* interval (метод `setInterval`)
+* immediate (метод `setImmediate`)
 * worker (метод `worker`)
-* eventListener (метод `on`, `once`, `promisifyOnce`, `dnd`)
-* animationFrame (метод `requestAsimationFrame`, `animationFrame`)
+* eventListener (методы `on`, `once`, `dnd`)
+* animationFrame (метод `requestAsimationFrame`)
 
 ## join
 
@@ -180,7 +180,7 @@ export default class bExample extends iBlock {
 }
 ```
 
-Последнее значение `join: 'replace'` работает только для промисов: предыдущий поток будет уничтожен, но вместо генерации исключения промис начнет ссылаться на новый поток:
+Последнее значение `join: 'replace'` работает только для промисов: предыдущий поток будет уничтожен, но вместо генерации исключения промис начнет ссылаться на новый поток, например,
 
 ```ts
 import symbolGenerator from 'core/symbol';
@@ -413,3 +413,50 @@ export default class bExample extends iBlock {
 ```
 
 Использование Async делает асинхронное программирование предсказуемым и легко управляемым, поэтому использовать его нужно везде, где есть асинхронные события, даже если они кажутся совсем тривиальными.
+
+## Базовый API
+### Обертки над API таймеров
+
+В Async существуют обертки над всеми видами таймеров JS: `setTimeout`, `setInterval`, `setImmediate`, `requestIdleCallback` и `requestAnimationFrame`. Все они имеют приблеженный к нативному API, например, значение интервала прокидывается вторым параметром, как и в обычном `setInterval`, а функция в `requestIdleCallback` получит специальный объект с информацией о затраченом времени. Контекстом функций передаваемых в методы будет свойство `context` (по умолчанию оно ссылается на сам Async, но для компонентов - это ссылка на компонент). Также дополнительным параметром все этим методы могу принимать объект настроек Async, который му уже рассмотрели выше. Однако, для этих функций есть 2 дополнительных параметра:
+
+```ts
+export interface AsyncCb<T extends object = Async> {
+  (this: T, ctx: AsyncCtx<T>): void;
+}
+
+{
+  onClear?: AsyncCb | AsyncCb[];
+  onMerge?: AsyncCb | AsyncCb[]
+}
+```
+
+Эти функции вызываются при очистке потока или при его слиянии (`join: true`). Контекст у них такой же, как и у других функций, а в качестве они параметра принимают специальный мета-объект операции. Мужно задавать несколько обработчиков, если передавать их как список.
+
+#### Promise версии оберток
+
+Для некоторых оберток есть специальные промис версии:
+
+* `setTimeout` / `sleep`;
+* `setImmediate` / `nextTick`;
+* `requestIdleCallback` / `idle`;
+* `requestAnimationFrame` / `animationFrame`.
+
+Обратите внимание, что тип этих оберток - `promise`, поэтому для очистки или приостановки необходимо использовать методы промисов: `cancelPromise`, `mutePromise` и т.д..
+
+##### wait
+
+Обертка `wait` предоставляет промис версию `setInterval`, которая зарезолвится когда переданная функция вернет `true`. По умолчанию интервал проверки равен 15 миллисекунд, но его можно задать с помощью параметра `delay`. Wait удобно использовать, когда нужно дождаться некоторого события, но у него нет собственного событийного API.
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  async mounted() {
+    // Промис зарезолвится, когда в DOM дереве появится элемент foo:
+    // интервал проверки 50 мс
+    await this.async.wait(() => this.block.element('foo'), {delay: 50, label: 'waitFoo'});
+  }
+}
+```
