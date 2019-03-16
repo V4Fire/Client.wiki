@@ -608,7 +608,8 @@ export default class bExample extends iBlock {
 Метод `dnd` — это обработчик композиции событий, которая участвует в логике Drag&Drop. Т. к. данный метод регистрирует сразу несколько обработчиков, то в качестве результата он возвращает название группы, к которой ассоциированы данные обработчики (сама группа по умолчанию также генерируется с уникальным номером). Помимо указанных выше параметров операции, `dnd` может принимать 3 дополнительных:
 
 ```ts
-export type DnDCb<R = unknown, CTX extends object = Async> = (this: CTX, e: Event, el: Node) => R | Function;
+export type DnDCb<R = unknown, CTX extends object = Async> = 
+  (this: CTX, e: Event, el: Node) => R | Function;
 
 export interface DnDEventOpts<R = unknown, CTX extends object = Async> {
 	capture?: boolean;
