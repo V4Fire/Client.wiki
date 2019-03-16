@@ -1,4 +1,4 @@
-Современные веб-приложения — это большой клубок асинхронных вызовов. Например, при изменении свойства компонента отправляется асинхронный запрос на сервер; параллельно компонент отслеживает событие прокрутки экрана и обновляет другие свойства, а также генерирует события, которые в свою очередь слушают другие компоненты и т.д. А теперь представьте, что пользователь нажимает на ссылку и переходит на другую страницу: т.к. у нас SPA, то браузер не делает реальный переход, а вместо этого кидает сообщение нашему приложению, которое уже начинает загрузку новых модулей, но ему также нужно отменить/остановить все текущие асинхронные действия, иначе это может привести к очень сложно отлаживаемым ошибкам.
+Современные веб-приложения — это большой клубок асинхронных вызовов. Например, при изменении свойства компонента отправляется асинхронный запрос на сервер; параллельно компонент отслеживает событие прокрутки экрана и обновляет другие свойства, а также генерирует события, которые в свою очередь слушают другие компоненты и т. д. А теперь представьте, что пользователь нажимает на ссылку и переходит на другую страницу: т. к. у нас SPA, то браузер не делает реальный переход, а вместо этого кидает сообщение нашему приложению, которое уже начинает загрузку новых модулей, но ему также нужно отменить/остановить все текущие асинхронные действия, иначе это может привести к очень сложно отлаживаемым ошибкам.
 
 Вопрос в том, как именно реализовать «очистку» асинхронных событий. В самом худшем случае мы в ручном режиме контролируем такие события и самостоятельно чистим их в деструкторе компонента, например,
 
@@ -6,31 +6,31 @@
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  @field()
+  @field ()
   i: number = 0;
 
-  @system()
-  intervalID?: number;
+  @system ()
+  intervalID? : number;
 
-  onScroll() {
-    console.log('Scroll...');
+  onScroll () {
+    console.log ('Scroll…');
   }
 
-  mounted() {
+  mounted () {
     // mounted у компонента может вызваться несколько раз,
     // поэтому на всякий случай чистим предыдущий таймер
-    clearInterval(this.intervalID);
-    this.intervalID = setInterval(() => { this.i++; }, 1e3);
+    clearInterval (this.intervalID);
+    this.intervalID = setInterval (() => { this.i++; }, 1e3);
 
-    document.removeEventListener('scroll', this.onScroll);
-    document.addEventListener('scroll', this.onScroll);
+    document.removeEventListener ('scroll', this.onScroll);
+    document.addEventListener ('scroll', this.onScroll);
   }
 
-  beforeDestroy() {
-    clearInterval(this.intervalID);
-    document.removeEventListener('scroll', this.onScroll);
+  beforeDestroy () {
+    clearInterval (this.intervalID);
+    document.removeEventListener ('scroll', this.onScroll);
   }
 }
 ```
@@ -43,43 +43,43 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  @field()
+  @field ()
   i: number = 0;
 
-  onScroll() {
-    console.log('Scroll...');
+  onScroll () {
+    console.log ('Scroll…');
   }
 
-  mounted() {
+  mounted () {
     // label гарантирует, что при регистрации интервала с такой же меткой
     // старый будет автоматически отменен
-    this.async.setInterval(() => { this.i++; }, 1e3, {
+    this.async.setInterval (() => { this.i++; }, 1e3, {
       label: 'inc i'
     });
 
     // Аналогичная логика с label, но для события
-    this.async.on(document, 'scroll', this.onScroll, {
+    this.async.on (document, 'scroll', this.onScroll, {
       label: 'onScroll'
     });
   }
 }
 ```
 
-Как видите использование Async сводится к вызову одной из готовых оберток под нужное действие: `setTimeout`, `setInterval`, `request` и т.д. Нам также не нужно думать про очистку ресурсов при уничтожении компонента — это сделает сам Async в деструкторе компонента (эта логика реализована в iBlock). Помимо основных параметров специфичных для каждого из методов, любой из Async методов обладает рядом необязательных параметров, которые дают более полный контроль за происходящим.
+Как видите использование Async сводится к вызову одной из готовых оберток под нужное действие: `setTimeout`, `setInterval`, `request` и т. д. Нам также не нужно думать про очистку ресурсов при уничтожении компонента — это сделает сам Async в деструкторе компонента (эта логика реализована в iBlock). Помимо основных параметров специфичных для каждого из методов, любой из Async методов обладает рядом необязательных параметров, которые дают более полный контроль за происходящим.
 
 ```ts
 {
-  label?: string | symbol;
-  group?: string;
-  join?: boolean | 'replace';
+  label? : string | symbol;
+  group? : string;
+  join? : boolean | 'replace';
 }
 ```
 
 ## label
 
-С параметром `label` мы уже работали в предыдущем примере: он позволяет помечать поток специальной меткой и если до момента его завершения будет попытка установить новый поток с такой же меткой, то старый поток будет уничтожен (для Promise объектов будет выброшено специальное исключение). При этом следует отметить, что различные по типу потоки регистрируются в отдельных песочницах, т.е. одинаковая метка в `setTimeout` не может отменить обработчик события. Хорошей практикой считается использование символов для задания меток, т.к. это помогает избежать ситуации, когда мы случайно используем одну метку в дочернем и родительском компоненте для разных по смыслу, но одинаковых по типу потоков. В V4 есть специальной модуль для удобной генерации символов:
+С параметром `label` мы уже работали в предыдущем примере: он позволяет помечать поток специальной меткой и если до момента его завершения будет попытка установить новый поток с такой же меткой, то старый поток будет уничтожен (для Promise объектов будет выброшено специальное исключение). При этом следует отметить, что различные по типу потоки регистрируются в отдельных песочницах, т. е. одинаковая метка в `setTimeout` не может отменить обработчик события. Хорошей практикой считается использование символов для задания меток, т. к. это помогает избежать ситуации, когда мы случайно используем одну метку в дочернем и родительском компоненте для разных по смыслу, но одинаковых по типу потоков. В V4 есть специальной модуль для удобной генерации символов:
 
 ```ts
 import symbolGenerator from 'core/symbol';
@@ -90,25 +90,25 @@ export * from 'super/i-block/i-block';
 // чтобы иметь возможность использования в дочернем компоненте
 // (хотя это нужно крайне редко)
 export const
-  $$ = symbolGenerator();
+  $$ = symbolGenerator ();
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  @field()
+  @field ()
   i: number = 0;
 
-  onScroll() {
-    console.log('Scroll...');
+  onScroll () {
+    console.log ('Scroll…');
   }
 
-  mounted() {
-    this.async.setInterval(() => { this.i++; }, 1e3, {
+  mounted () {
+    this.async.setInterval (() => { this.i++; }, 1e3, {
       // При первом обращении к свойству будет создан символ,
       // который будет возвращаться для всех последующих обращений
       label: $$.incI
     });
 
-    this.async.on(document, 'scroll', this.onScroll, {
+    this.async.on (document, 'scroll', this.onScroll, {
       label: $$.onScroll
     });
   }
@@ -130,7 +130,7 @@ export default class bExample extends iBlock {
 
 ## join
 
-Параметр `join` позволяет изменить стратегию работы `label`. По умолчанию старый поток уничтожается, но если задать `join: true`, то старый поток будет сохранен, а новый не будет создан: вместо этого метод вернет ссылку на старый поток. Это особенно полезно при работе с обертками над Promise, т.к. в случае использования меток без `join`, будет выбрасываться исключение:
+Параметр `join` позволяет изменить стратегию работы `label`. По умолчанию старый поток уничтожается, но если задать `join: true`, то старый поток будет сохранен, а новый не будет создан: вместо этого метод вернет ссылку на старый поток. Это особенно полезно при работе с обертками над Promise, т. к. в случае использования меток без `join`, будет выбрасываться исключение:
 
 ```ts
 import symbolGenerator from 'core/symbol';
@@ -138,16 +138,16 @@ import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
 export const
-  $$ = symbolGenerator();
+  $$ = symbolGenerator ();
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise})
-      .catch(() => console.log('Abort!'));
+  created () {
+    this.async.promise (Promise.resolve (1), {label: $$.promise})
+     .catch (() => console.log ('Abort! '));
 
-    this.async.promise(Promise.resolve(2), {label: $$.promise})
-      .then((r) => console.log(r));
+    this.async.promise (Promise.resolve (2), {label: $$.promise})
+     .then (® => console.log®);
 
     // Abort!
     // 2
@@ -163,16 +163,16 @@ import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
 export const
-  $$ = symbolGenerator();
+  $$ = symbolGenerator ();
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise})
-      .then((r) => console.log(r));
+  created () {
+    this.async.promise (Promise.resolve (1), {label: $$.promise})
+     .then (® => console.log®);
 
-    this.async.promise(Promise.resolve(2), {label: $$.promise, join: true})
-      .then((r) => console.log(r));
+    this.async.promise (Promise.resolve (2), {label: $$.promise, join: true})
+     .then (® => console.log®);
 
     // 1
     // 1
@@ -188,16 +188,16 @@ import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
 export const
-  $$ = symbolGenerator();
+  $$ = symbolGenerator ();
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise})
-      .then((r) => console.log(r));
+  created () {
+    this.async.promise (Promise.resolve (1), {label: $$.promise})
+     .then (® => console.log®);
 
-    this.async.promise(Promise.resolve(2), {label: $$.promise, join: 'replace'})
-      .then((r) => console.log(r));
+    this.async.promise (Promise.resolve (2), {label: $$.promise, join: 'replace'})
+     .then (® => console.log®);
 
     // 2
     // 2
@@ -213,12 +213,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.setTimeout(() => console.log(1), 500, {group: 'foo'});
-    this.async.setImmediate(() => console.log(2), {group: 'foo'});
-    this.async.clearAll({group: 'foo'});
+  created () {
+    this.async.setTimeout (() => console.log (1), 500, {group: 'foo'});
+    this.async.setImmediate (() => console.log (2), {group: 'foo'});
+    this.async.clearAll ({group: 'foo'});
   }
 }
 ```
@@ -233,16 +233,16 @@ import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
 export const
-  $$ = symbolGenerator();
+  $$ = symbolGenerator ();
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.promise(Promise.resolve(1), {label: $$.promise, group: '1'})
-      .then((r) => console.log(r));
+  created () {
+    this.async.promise (Promise.resolve (1), {label: $$.promise, group: '1'})
+     .then (® => console.log®);
 
-    this.async.promise(Promise.resolve(2), {label: $$.promise, group: '2'})
-      .then((r) => console.log(r));
+    this.async.promise (Promise.resolve (2), {label: $$.promise, group: '2'})
+     .then (® => console.log®);
 
     // 1
     // 2
@@ -252,7 +252,7 @@ export default class bExample extends iBlock {
 
 ## Очистка потоков
 
-У каждого метода регистрации потока есть метод для очистки, например, `setTimeout` / `clearTimeout` и т.д. Также есть универсальный метод `clearAll`, который позволяет делать очистку сразу нескольких типов.
+У каждого метода регистрации потока есть метод для очистки, например, `setTimeout` / `clearTimeout` и т. д. Также есть универсальный метод `clearAll`, который позволяет делать очистку сразу нескольких типов.
 
 ### Полная очистка
 
@@ -266,14 +266,14 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    const id1 = this.async.setTimeout(() => console.log(1), 500);
-    this.async.clearTimeout(id);
+  created () {
+    const id1 = this.async.setTimeout (() => console.log (1), 500);
+    this.async.clearTimeout (id);
 
-    const id2 = this.async.setImmediate(() => console.log(2));
-    this.async.clearAll(id2);
+    const id2 = this.async.setImmediate (() => console.log (2));
+    this.async.clearAll (id2);
   }
 }
 ```
@@ -286,12 +286,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.setTimeout(() => console.log(1), 500, {label: 'foo'});
-    this.async.setImmediate(() => console.log(2), {label: 'foo'});
-    this.async.clearAll({label: 'foo'});
+  created () {
+    this.async.setTimeout (() => console.log (1), 500, {label: 'foo'});
+    this.async.setImmediate (() => console.log (2), {label: 'foo'});
+    this.async.clearAll ({label: 'foo'});
   }
 }
 ```
@@ -304,42 +304,42 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.setTimeout(() => console.log(1), 500, {group: 'foo:timer'});
-    this.async.setImmediate(() => console.log(2), {group: 'foo:immediate'});
-    this.async.clearAll({group: /foo/});
+  created () {
+    this.async.setTimeout (() => console.log (1), 500, {group: 'foo: timer'});
+    this.async.setImmediate (() => console.log (2), {group: 'foo: immediate'});
+    this.async.clearAll ({group: /foo/});
   }
 }
 ```
 
 ### Жизнь после очистки
 
-Следует понимать, что очистка потоков работает по принципу «здесь и сейчас», т. е. если мы вызвали `clearAll`, а затем `setTimeout`, то он будет выполнен, т.к. вызвался уже после очистки.
+Следует понимать, что очистка потоков работает по принципу «здесь и сейчас», т. е. если мы вызвали `clearAll`, а затем `setTimeout`, то он будет выполнен, т. к. вызвался уже после очистки.
 
 ## Заглушение потоков
 
 В реальной разработке бывают случаи, когда обработку потоков нужно временно приостановить, а потом возобновить (например, деактивация компонента с сохранением в кеше). Конечно, для решения этой задачи мы можем создать специальный метод регистрации потоков, а затем просто вызывать очистку и регистрацию когда нам нужно. Решение рабочее, но у него есть 2 больших минуса:
 
-* Нам нужно локализировать регистрацию потоков, т.е. уже нельзя просто написать где-то в коде `setTimeout`, т. к. наша программа должна уметь восстаналивать эти отмененные потоки;
+* Нам нужно локализировать регистрацию потоков, т. е. уже нельзя просто написать где-то в коде `setTimeout`, т. к. наша программа должна уметь восстаналивать эти отмененные потоки;
 * Очистка и навешивание обработчиков — это дополнительная логика и процессорное время.
 
 К счастью в Async есть более удобный механизм решения этой проблемы: почти все методы регистрации потоков имеют смежный метод «заглушения» (на данный момент, только `worker` не имеет такой API), например, `setTimeout` / `muteTimeout`. Также по аналогии с `clearAll` есть `muteAll`. Интерфейс этих методов полностью совпадает с методами очистки.
 
-Как же работают эти методы? При заглушении потока не происходит его уничтожения, т.е. он по прежнему существует, может делать свою работу или ждать, но это никак не доходит до принимающей стороны, например,
+Как же работают эти методы? При заглушении потока не происходит его уничтожения, т. е. он по прежнему существует, может делать свою работу или ждать, но это никак не доходит до принимающей стороны, например,
 
 ```ts
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
+  created () {
     // Переданная функция никогда не выполниться,
-    // но сам timeout физически сработает
-    this.async.setTimeout(() => console.log(1), 500, {group: 'timer'});
-    this.async.muteTimeout({group: 'timer'});
+    //, но сам timeout физически сработает
+    this.async.setTimeout (() => console.log (1), 500, {group: 'timer'});
+    this.async.muteTimeout ({group: 'timer'});
   }
 }
 ```
@@ -350,12 +350,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
-    this.async.setTimeout(() => console.log(1), 500, {group: 'timer'});
-    this.async.muteTimeout({group: 'timer'});
-    this.async.unmuteTimeout({group: 'timer'});
+  created () {
+    this.async.setTimeout (() => console.log (1), 500, {group: 'timer'});
+    this.async.muteTimeout ({group: 'timer'});
+    this.async.unmuteTimeout ({group: 'timer'});
 
     // 1
   }
@@ -378,36 +378,36 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  created() {
+  created () {
     // Это обещание зарезолвится только после 500мс
-    this.async.promise(Promise.resolve(1), {group: 'promise'})
-      .then((r) => console.log(r));
+    this.async.promise (Promise.resolve (1), {group: 'promise'})
+     .then (® => console.log®);
 
-    this.async.suspendPromise({group: 'promise'});
-    this.async.setTimeout(() => this.async.unsuspendPromise({group: 'promise'}), 500);
+    this.async.suspendPromise ({group: 'promise'});
+    this.async.setTimeout (() => this.async.unsuspendPromise ({group: 'promise'}), 500);
   }
 }
 ```
 
 ### Жизнь после приостановки
 
-Как и в случае с очисткой, приостановка происходит «здесь и сейчас», т.е. если мы вызвали `suspendAll`, а затем `setTimeout`, то он будет выполнен, т. к. вызвался уже после приостановки.
+Как и в случае с очисткой, приостановка происходит «здесь и сейчас», т. е. если мы вызвали `suspendAll`, а затем `setTimeout`, то он будет выполнен, т. к. вызвался уже после приостановки.
 
 ## Async и компонент
 
-Как уже говорилось ранее, все наследники iBlock имеют свойство `async`, которое содержит экземпляр Async. Также при вызове деструктора компонента будет вызван `clearAll`. На события жизненного цикла компонента deactivated и activated автоматически добавлена логика с заглушением (для всех не Promise потоков, кроме тех, у кого в названии группы есть `:suspend`) и приостановкой (для всех Promise). Все источники событий `parentEvent`, `rootEvent`, `localEvent` и т.д. упакованы в Async обертки и могут принимать параметры `group`, `label` и т.д. Кроме того, в Async упакованы и собственные события компонента (`on`, `off`, `once`). Многие методы и декораторы также имеют интеграцию, например, декоратор `@watch`:
+Как уже говорилось ранее, все наследники iBlock имеют свойство `async`, которое содержит экземпляр Async. Также при вызове деструктора компонента будет вызван `clearAll`. На события жизненного цикла компонента deactivated и activated автоматически добавлена логика с заглушением (для всех не Promise потоков, кроме тех, у кого в названии группы есть `: suspend`) и приостановкой (для всех Promise). Все источники событий `parentEvent`, `rootEvent`, `localEvent` и т. д. упакованы в Async обертки и могут принимать параметры `group`, `label` и т. д. Кроме того, в Async упакованы и собственные события компонента (`on`, `off`, `once`). Многие методы и декораторы также имеют интеграцию, например, декоратор `@watch`:
 
 ```ts
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  @watch({field: 'document:click', group: 'domEvents'})
-  onClick() {
-    this.emit('Click!');
+  @watch ({field: 'document: click', group: 'domEvents'})
+  onClick () {
+    this.emit ('Click! ');
   }
 }
 ```
@@ -417,7 +417,7 @@ export default class bExample extends iBlock {
 ## Базовый API
 ### Обертки над API таймеров
 
-В Async существуют обертки над всеми видами таймеров JS: `setTimeout`, `setInterval`, `setImmediate`, `requestIdleCallback` и `requestAnimationFrame`. Все они имеют приблеженный к нативному API, например, значение интервала прокидывается вторым параметром, как и в обычном `setInterval`, а функция в `requestIdleCallback` получит специальный объект с информацией о затраченом времени. Контекстом функций (`this`) передаваемых в обертки будет свойство `Async.context` (по умолчанию оно ссылается на сам экземпляр Async, но для компонентов - это ссылка на экземпляр компонента). Также дополнительным параметром все эти методы могу принимать объект настроек Async, который мы уже рассматривали выше. Однако, для этих функций есть 2 дополнительных параметра:
+В Async существуют обертки над всеми видами таймеров JS: `setTimeout`, `setInterval`, `setImmediate`, `requestIdleCallback` и `requestAnimationFrame`. Все они имеют приблеженный к нативному API, например, значение интервала прокидывается вторым параметром, как и в обычном `setInterval`, а функция в `requestIdleCallback` получит специальный объект с информацией о затраченом времени. Контекстом функций (`this`) передаваемых в обертки будет свойство `Async.context` (по умолчанию оно ссылается на сам экземпляр Async, но для компонентов — это ссылка на экземпляр компонента). Также дополнительным параметром все эти методы могу принимать объект настроек Async, который мы уже рассматривали выше. Однако, для этих функций есть 2 дополнительных параметра:
 
 ```ts
 export interface AsyncCb<T extends object = Async> {
@@ -425,8 +425,8 @@ export interface AsyncCb<T extends object = Async> {
 }
 
 {
-  onClear?: AsyncCb | AsyncCb[];
-  onMerge?: AsyncCb | AsyncCb[];
+  onClear? : AsyncCb | AsyncCb[];
+  onMerge? : AsyncCb | AsyncCb[];
 }
 ```
 
@@ -441,7 +441,7 @@ export interface AsyncCb<T extends object = Async> {
 * `requestIdleCallback` / `idle`;
 * `requestAnimationFrame` / `animationFrame`.
 
-Обратите внимание, что тип этих оберток - `promise`, поэтому для очистки или приостановки необходимо использовать методы обещаний: `cancelPromise`, `mutePromise` и т.д.
+Обратите внимание, что тип этих оберток — `promise`, поэтому для очистки или приостановки необходимо использовать методы обещаний: `cancelPromise`, `mutePromise` и т. д.
 
 ##### wait
 
@@ -451,13 +451,13 @@ export interface AsyncCb<T extends object = Async> {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  async mounted() {
+  async mounted () {
     // Promise зарезолвится, когда в DOM дереве появится элемент foo:
     // интервал проверки 50 мс
-    await this.async.wait(() => this.block.element('foo'), {
-      delay: 50, 
+    await this.async.wait (() => this.block.element ('foo'), {
+      delay: 50,
       label: 'waitFoo'
     });
   }
@@ -472,11 +472,11 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  mounted() {
-    const img = new Image();
-    img.onload = this.async.proxy(() => console.log('Image loaded!'));
+  mounted () {
+    const img = new Image ();
+    img.onload = this.async.proxy (() => console.log ('Image loaded! '));
     img.src = 'foo.jpg';
   }
 }
@@ -490,10 +490,10 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component()
+@component ()
 export default class bExample extends iBlock {
-  mounted() {
-    window.onmessage = this.async.proxy((e) => console.log('Message: ', e), {
+  mounted () {
+    window.onmessage = this.async.proxy ((e) => console.log ('Message: ', e), {
       single: false
     });
   }
