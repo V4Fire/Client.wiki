@@ -6,31 +6,31 @@
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  @field ()
+  @field()
   i: number = 0;
 
-  @system ()
-  intervalID? : number;
+  @system()
+  intervalID?: number;
 
-  onScroll () {
-    console.log ('Scroll…');
+  onScroll() {
+    console.log('Scroll…');
   }
 
-  mounted () {
+  mounted() {
     // mounted у компонента может вызваться несколько раз,
     // поэтому на всякий случай чистим предыдущий таймер
-    clearInterval (this.intervalID);
-    this.intervalID = setInterval (() => { this.i++; }, 1e3);
+    clearInterval(this.intervalID);
+    this.intervalID = setInterval(() => { this.i++; }, 1e3);
 
-    document.removeEventListener ('scroll', this.onScroll);
-    document.addEventListener ('scroll', this.onScroll);
+    document.removeEventListener('scroll', this.onScroll);
+    document.addEventListener('scroll', this.onScroll);
   }
 
-  beforeDestroy () {
-    clearInterval (this.intervalID);
-    document.removeEventListener ('scroll', this.onScroll);
+  beforeDestroy() {
+    clearInterval(this.intervalID);
+    document.removeEventListener('scroll', this.onScroll);
   }
 }
 ```
@@ -43,24 +43,24 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  @field ()
+  @field()
   i: number = 0;
 
-  onScroll () {
-    console.log ('Scroll…');
+  onScroll() {
+    console.log('Scroll…');
   }
 
-  mounted () {
+  mounted() {
     // label гарантирует, что при регистрации интервала с такой же меткой
     // старый будет автоматически отменен
-    this.async.setInterval (() => { this.i++; }, 1e3, {
+    this.async.setInterval(() => { this.i++; }, 1e3, {
       label: 'inc i'
     });
 
     // Аналогичная логика с label, но для события
-    this.async.on (document, 'scroll', this.onScroll, {
+    this.async.on(document, 'scroll', this.onScroll, {
       label: 'onScroll'
     });
   }
@@ -71,9 +71,9 @@ export default class bExample extends iBlock {
 
 ```ts
 {
-  label? : string | symbol;
-  group? : string;
-  join? : boolean | 'replace';
+  label?: string | symbol;
+  group?: string;
+  join?: boolean | 'replace';
 }
 ```
 
@@ -92,23 +92,23 @@ export * from 'super/i-block/i-block';
 export const
   $$ = symbolGenerator ();
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  @field ()
+  @field()
   i: number = 0;
 
-  onScroll () {
-    console.log ('Scroll…');
+  onScroll() {
+    console.log('Scroll…');
   }
 
-  mounted () {
-    this.async.setInterval (() => { this.i++; }, 1e3, {
+  mounted() {
+    this.async.setInterval(() => { this.i++; }, 1e3, {
       // При первом обращении к свойству будет создан символ,
       // который будет возвращаться для всех последующих обращений
       label: $$.incI
     });
 
-    this.async.on (document, 'scroll', this.onScroll, {
+    this.async.on(document, 'scroll', this.onScroll, {
       label: $$.onScroll
     });
   }
@@ -140,14 +140,14 @@ export * from 'super/i-block/i-block';
 export const
   $$ = symbolGenerator ();
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.promise (Promise.resolve (1), {label: $$.promise})
-     .catch (() => console.log ('Abort! '));
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+     .catch(() => console.log('Abort! '));
 
-    this.async.promise (Promise.resolve (2), {label: $$.promise})
-     .then (® => console.log®);
+    this.async.promise(Promise.resolve(2), {label: $$.promise})
+     .then((r) => console.log(r));
 
     // Abort!
     // 2
@@ -165,14 +165,14 @@ export * from 'super/i-block/i-block';
 export const
   $$ = symbolGenerator ();
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.promise (Promise.resolve (1), {label: $$.promise})
-     .then (® => console.log®);
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+     .then((r) => console.log(r));
 
-    this.async.promise (Promise.resolve (2), {label: $$.promise, join: true})
-     .then (® => console.log®);
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: true})
+     .then((r) => console.log(r));
 
     // 1
     // 1
@@ -190,14 +190,14 @@ export * from 'super/i-block/i-block';
 export const
   $$ = symbolGenerator ();
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.promise (Promise.resolve (1), {label: $$.promise})
-     .then (® => console.log®);
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise})
+     .then((r) => console.log(r));
 
-    this.async.promise (Promise.resolve (2), {label: $$.promise, join: 'replace'})
-     .then (® => console.log®);
+    this.async.promise(Promise.resolve(2), {label: $$.promise, join: 'replace'})
+     .then((r) => console.log(r));
 
     // 2
     // 2
@@ -213,12 +213,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.setTimeout (() => console.log (1), 500, {group: 'foo'});
-    this.async.setImmediate (() => console.log (2), {group: 'foo'});
-    this.async.clearAll ({group: 'foo'});
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {group: 'foo'});
+    this.async.setImmediate(() => console.log(2), {group: 'foo'});
+    this.async.clearAll({group: 'foo'});
   }
 }
 ```
@@ -235,14 +235,14 @@ export * from 'super/i-block/i-block';
 export const
   $$ = symbolGenerator ();
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.promise (Promise.resolve (1), {label: $$.promise, group: '1'})
-     .then (® => console.log®);
+  created() {
+    this.async.promise(Promise.resolve(1), {label: $$.promise, group: '1'})
+     .then((r) => console.log(r));
 
-    this.async.promise (Promise.resolve (2), {label: $$.promise, group: '2'})
-     .then (® => console.log®);
+    this.async.promise(Promise.resolve(2), {label: $$.promise, group: '2'})
+     .then((r) => console.log(r));
 
     // 1
     // 2
@@ -266,14 +266,14 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    const id1 = this.async.setTimeout (() => console.log (1), 500);
-    this.async.clearTimeout (id);
+  created() {
+    const id1 = this.async.setTimeout(() => console.log(1), 500);
+    this.async.clearTimeout(id);
 
-    const id2 = this.async.setImmediate (() => console.log (2));
-    this.async.clearAll (id2);
+    const id2 = this.async.setImmediate(() => console.log(2));
+    this.async.clearAll(id2);
   }
 }
 ```
@@ -286,12 +286,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.setTimeout (() => console.log (1), 500, {label: 'foo'});
-    this.async.setImmediate (() => console.log (2), {label: 'foo'});
-    this.async.clearAll ({label: 'foo'});
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {label: 'foo'});
+    this.async.setImmediate(() => console.log(2), {label: 'foo'});
+    this.async.clearAll({label: 'foo'});
   }
 }
 ```
@@ -304,12 +304,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.setTimeout (() => console.log (1), 500, {group: 'foo: timer'});
-    this.async.setImmediate (() => console.log (2), {group: 'foo: immediate'});
-    this.async.clearAll ({group: /foo/});
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {group: 'foo: timer'});
+    this.async.setImmediate(() => console.log(2), {group: 'foo: immediate'});
+    this.async.clearAll({group: /foo/});
   }
 }
 ```
@@ -333,13 +333,13 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
+  created() {
     // Переданная функция никогда не выполниться,
     //, но сам timeout физически сработает
-    this.async.setTimeout (() => console.log (1), 500, {group: 'timer'});
-    this.async.muteTimeout ({group: 'timer'});
+    this.async.setTimeout(() => console.log(1), 500, {group: 'timer'});
+    this.async.muteTimeout({group: 'timer'});
   }
 }
 ```
@@ -350,12 +350,12 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
-    this.async.setTimeout (() => console.log (1), 500, {group: 'timer'});
-    this.async.muteTimeout ({group: 'timer'});
-    this.async.unmuteTimeout ({group: 'timer'});
+  created() {
+    this.async.setTimeout(() => console.log(1), 500, {group: 'timer'});
+    this.async.muteTimeout({group: 'timer'});
+    this.async.unmuteTimeout({group: 'timer'});
 
     // 1
   }
@@ -378,15 +378,15 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  created () {
+  created() {
     // Это обещание зарезолвится только после 500мс
-    this.async.promise (Promise.resolve (1), {group: 'promise'})
-     .then (® => console.log®);
+    this.async.promise(Promise.resolve(1), {group: 'promise'})
+     .then((r) => console.log(r));
 
-    this.async.suspendPromise ({group: 'promise'});
-    this.async.setTimeout (() => this.async.unsuspendPromise ({group: 'promise'}), 500);
+    this.async.suspendPromise({group: 'promise'});
+    this.async.setTimeout(() => this.async.unsuspendPromise({group: 'promise'}), 500);
   }
 }
 ```
@@ -403,11 +403,11 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  @watch ({field: 'document: click', group: 'domEvents'})
-  onClick () {
-    this.emit ('Click! ');
+  @watch({field: 'document: click', group: 'domEvents'})
+  onClick() {
+    this.emit('Click! ');
   }
 }
 ```
@@ -425,8 +425,8 @@ export interface AsyncCb<T extends object = Async> {
 }
 
 {
-  onClear? : AsyncCb | AsyncCb[];
-  onMerge? : AsyncCb | AsyncCb[];
+  onClear?: AsyncCb | AsyncCb[];
+  onMerge?: AsyncCb | AsyncCb[];
 }
 ```
 
@@ -451,12 +451,12 @@ export interface AsyncCb<T extends object = Async> {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
   async mounted () {
     // Promise зарезолвится, когда в DOM дереве появится элемент foo:
     // интервал проверки 50 мс
-    await this.async.wait (() => this.block.element ('foo'), {
+    await this.async.wait(() => this.block.element('foo'), {
       delay: 50,
       label: 'waitFoo'
     });
@@ -472,11 +472,11 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  mounted () {
+  mounted() {
     const img = new Image ();
-    img.onload = this.async.proxy (() => console.log ('Image loaded! '));
+    img.onload = this.async.proxy(() => console.log('Image loaded! '));
     img.src = 'foo.jpg';
   }
 }
@@ -490,10 +490,10 @@ export default class bExample extends iBlock {
 import iBlock, { component, field, watch } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
-@component ()
+@component()
 export default class bExample extends iBlock {
-  mounted () {
-    window.onmessage = this.async.proxy ((e) => console.log ('Message: ', e), {
+  mounted() {
+    window.onmessage = this.async.proxy((e) => console.log('Message: ', e), {
       single: false
     });
   }
