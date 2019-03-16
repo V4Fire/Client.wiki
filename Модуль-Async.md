@@ -532,7 +532,7 @@ export default class bExample extends iBlock {
 
 ## Универсальная обертка для событий
 
-Практически все в браузерном JS завязано на событиях: DOM, события компонентов, сокет события и т. д. И хотя для класса EventEmitter в JS нет какого-то определенного стандартного интерфейса, но как правило он реализует один из перечисленных интерфейсов:
+Практически все в браузерном JS завязано на событиях: DOM, события компонентов, сокет события и т. д. И хотя для класса EventEmitter в JS нет какого-то определенного стандартного интерфейса, но как правило он реализует один из перечисленных:
 
 ```ts
 interface EventEmitter1 {
@@ -556,6 +556,7 @@ interface EventEmitter3 {
 * `on`;
 * `once` (для одноразовых событий);
 * `promisifyOnce` (promisify версия `once`);
+* `dnd` (специальный обработчик Drag&Drop);
 * `off`;
 * `muteEventListeners`/`unmuteEventListeners`;
 * `suspendEventListeners`/`unsuspendEventListeners`.
@@ -603,3 +604,23 @@ export default class bExample extends iBlock {
 Метод `once` регистрирует обработчик одноразового события, т. е. событие будет обработано один раз, а затем Async отменит его. 
 
 Метод `promisifyOnce` возвращает Promise, который зарезолвится, когда сработает заданный обработчик события. Обратите внимание, что тип этой обертки — `promise`, поэтому для очистки или приостановки необходимо использовать методы обещаний: `cancelPromise`, `mutePromise` и т. д.
+
+Метод `dnd` — это обработчик композиции событий, которая участвует в логике Drag&Drop. Т. к. данный метод регистрирует сразу несколько обработчиков, то в качестве результата он возвращает название группы, к которой ассоциированы данные обработчики (сама группа по умолчанию также генерируется с уникальным номером). Помимо указанных выше параметров операции, `dnd` может принимать 3 дополнительных:
+
+```ts
+export type DnDCb<R = unknown, CTX extends object = Async> = (this: CTX, e: Event, el: Node) => R | Function;
+
+export interface DnDEventOpts<R = unknown, CTX extends object = Async> {
+	capture?: boolean;
+	handler: DnDCb<R, CTX>;
+}
+
+{
+  onDragStart?: DnDCb | DnDEventOpts;
+  onDrag?: DnDCb | DnDEventOpts;
+  onDragEnd?: DnDCb | DnDEventOpts;
+}
+```
+
+## Универсальная обертка worker
+
