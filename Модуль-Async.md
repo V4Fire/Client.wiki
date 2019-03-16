@@ -528,4 +528,78 @@ export default class bExample extends iBlock {
 
 Обертка `request` — это фасад над оберткой `promise`, который помечает такие потоки отдельным типом и вводит ряд вспомогательных методов (`cancelRequest`, `muteRequest` и т. д.). Дело в том, что походы на удаленный сервер удобно обрабатывать отдельно от остальных промисов, например, метка в `sleep` не должна пересекаться с меткой `request`, т. к. в этом нет никакого смысла.
 
-Кроме разницы в типе потока между `request` и `promise` нет различий. Обычно, с оберткой `request` в V4 используется модуль Request
+Кроме разницы в типе потока между `request` и `promise` нет различий. Обычно, с оберткой `request` в V4 используется модуль Request.
+
+## Универсальная обертка для событий
+
+Практически все в браузерном JS завязано на событиях: DOM, события компонентов, сокет события и т. д. И хотя для класса EventEmitter в JS нет какого-то определенного стандартного интерфейса, но как правило он реализует один из перечисленных интерфейсов:
+
+```ts
+interface EventEmitter1 {
+  addEventListener(event: string, cb: Function);
+  removeEventListener(event: string, cb: Function);
+}
+
+interface EventEmitter2 {
+  addListener(event: string, cb: Function);
+  removeListener(event: string, cb: Function);
+}
+
+interface EventEmitter3 {
+  on(event: string, cb: Function);
+  off(event: string, cb: Function);
+}
+```
+
+Поэтому в Async есть специальная обертка `on`, которая предоставляет полиморфный интерфейс для регистрации таких источников событий. Обертка включает в себя методы: 
+
+* `on`;
+* `once` (для одноразовых событий);
+* `promisifyOnce` (promisify версия `once`);
+* `off`;
+* `muteEventListeners`/`unmuteEventListeners`;
+* `suspendEventListeners`/`unsuspendEventListeners`.
+
+Интерфейс `on`/`once` следущий:
+
+1. Ссылка на источник событий;
+1. Событие (можно указывать несколько через пробел) или массив событий;
+1. Функция callback для обработки события (принимает аргументами параметры события, контекст идентичен другим функциями в Async);
+1. Параметры операции:
+
+```ts
+export interface AsyncCb<T extends object = Async> {
+  (this: T, ctx: AsyncCtx<T>): void;
+}
+
+{
+  label?: string | symbol;
+  group?: string;
+  join?: boolean | 'replace';
+  onClear?: AsyncCb | AsyncCb[];
+  onMerge?: AsyncCb | AsyncCb[];
+  options?: Dictionary; 
+}
+```
+
+В отличии от других оберток Async, `on` по умолчанию задает значение группы по названию прослушиваемого события. Также параметром операции мы можем передать свойство `options` (как правило — это объект), который будет передан источнику событий при добавлении слушателя. Например, мы можем использовать это для установки слушателя DOM события на погружении, а не всплытии.
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  created() {
+    this.async.on(document, 'click', () => console.log('Clicked!'), {
+      options: {
+        capture: true
+      }
+    });
+  }
+}
+```
+
+Метод `once` регистрирует обработчик одноразового события, т. е. событие будет обработано один раз, а затем Async отменит его. 
+
+Метод `promisifyOnce` возвращает Promise, который зарезолвится, когда сработает заданный обработчик события. Обратите внимание, что тип этой обертки — `promise`, поэтому для очистки или приостановки необходимо использовать методы обещаний: `cancelPromise`, `mutePromise` и т. д.
