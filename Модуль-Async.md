@@ -144,7 +144,7 @@ export const
 export default class bExample extends iBlock {
   created() {
     this.async.promise(Promise.resolve(1), {label: $$.promise})
-     .catch(() => console.log('Abort! '));
+     .catch(() => console.log('Abort!'));
 
     this.async.promise(Promise.resolve(2), {label: $$.promise})
      .then((r) => console.log(r));
@@ -407,7 +407,7 @@ export * from 'super/i-block/i-block';
 export default class bExample extends iBlock {
   @watch({field: 'document: click', group: 'domEvents'})
   onClick() {
-    this.emit('Click! ');
+    this.emit('Click!');
   }
 }
 ```
@@ -476,7 +476,7 @@ export * from 'super/i-block/i-block';
 export default class bExample extends iBlock {
   mounted() {
     const img = new Image ();
-    img.onload = this.async.proxy(() => console.log('Image loaded! '));
+    img.onload = this.async.proxy(() => console.log('Image loaded!'));
     img.src = 'foo.jpg';
   }
 }
@@ -499,3 +499,29 @@ export default class bExample extends iBlock {
   }
 }
 ```
+
+### Универсальная обертка для Promise
+
+В дополнение к обертке `proxy`, в Async есть обертка `promise`, которая предоставляет API для регистрации обещаний. Если заглянуть внутрь этой обертки, то можно увидеть, что она сама основана на `proxy`, т. е. мы могли бы использовать и его для работы с обещаниями, но все таки `promise` предоставляет куда более удобный интерфейс:
+
+```ts
+import iBlock, { component, field, watch } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  mounted() {
+    this.async.promise(Promise.resolve(1), {
+      label: 'myPromise'
+    }).then((r) => console.log(r));
+  }
+}
+```
+
+Все довольно просто: обертка принимает Promise или функцию, которая возвращает Promise (например `async function`) и возвращает новый Promise. Контекст методов обещания идентичен с API таймеров и указывает на `Async.context` (по умолчанию он ссылается на сам экземпляр Async, но для компонентов — это ссылка на экземпляр компонента). 
+
+Также обертка может принимать стандартный для Async параметры группы, метки, способа объединения и один дополнительный параметр — `destructor`. Этот параметр принимает строковое значение названия метода деструктора обещания (если таковой имеется), а по умолчанию Async пытается найти методы `abort` или `cancel` и использовать их как деструкторы. Зачем нужен этот механизм? Природа обещаний в JS не предполагает стандартного интерфейса отмены, хотя многие библиотеки или стандартные средства браузеры (например, `fetch`) реализует такой API и параметр `destructor` — это способ сказать Async, что если обещание уничтожается, то нужно также дополнительно вызвать вот этот метод.
+
+Конечно, с точки зрения конечного пользователя, неважно, есть ли у обещания деструктор или нет, т. к. если мы отменяем Promise, то он всё перейдет в состояние rejected со специальным объектом ошибки, но это сделает Promise, который вернула обертка Async, а сам внутренний Promise продолжит выполняться. В некоторых случаях — это может быть весь затратно, например, если мы загружаем на сервер очень большой файл и если не отменить загрузку, то она будет продолжаться, даже если это потеряло смысл. Поэтому в V4 есть специальный модуль Then, который реализует интерфейс Promise с возможностью отмены, а также стандартный модуль Request (изоморфный аналог fetch c некоторыми улучшениями) тоже поддерживает механизм отмены.
+
+### Обертка Request
