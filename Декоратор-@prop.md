@@ -98,12 +98,9 @@ export default class bInput extends iBlock {
   @prop(String)
   initialValue: string = '';
 
-  @prop({
-    type: String,
-    init: (o) => {
-      o.watch('initialValue', (v) => o.value = v);
-      return o.initialValue;
-    }
+  @field((o) => {
+    o.watch('initialValue', (v) => o.value = v);
+    return o.initialValue;
   })
 
   value!: string;
@@ -123,12 +120,9 @@ export default class bInput extends iBlock {
   @prop(String)
   initialValue: string = '';
 
-  @prop({
-    type: Date,
-    init: (o) => {
-      o.watch('initialValue', (v) => o.value = Date.parse(v));
-      return Date.parse(o.initialValue);
-    }
+  @field((o) => {
+    o.watch('initialValue', (v) => o.value = Date.parse(v));
+    return Date.parse(o.initialValue);
   })
 
   value!: Date;
@@ -171,11 +165,7 @@ export default class bInput extends iBlock {
   @prop(String)
   valueProp: string = '';
 
-  @field({
-    type: String,
-    init: (o) => o.link()
-  })
-
+  @field((o) => o.link())
   value!: string;
 }
 ```
