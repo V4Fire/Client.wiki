@@ -90,7 +90,7 @@ export * from 'super/i-block/i-block';
 // чтобы иметь возможность использования в дочернем компоненте
 // (хотя это нужно крайне редко)
 export const
-  $$ = symbolGenerator ();
+  $$ = symbolGenerator();
 
 @component()
 export default class bExample extends iBlock {
