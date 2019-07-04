@@ -187,6 +187,75 @@ export default class bExample extends iBlock {
 }
 ```
 
+Следует заметить, что в «чистом» Vue если наблюдаемое поле является «сложным», например массив или объект, то функция наблюдения получит одинаковые значения первого и второго параметра:
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  a: number[] = [];
+
+  created() {
+    this.$watch('a', (newValue, oldValue) => {
+      console.log(newValue === oldValue); // true
+    });
+
+    this.a.push(1);
+  }
+}
+```
+
+Это происходит потому, что исходный объект не изменился, а изменилось его содержимое, т. е. ссылки на исходный объект совпадают. Для решения это проблемы рекомендуют использовать immutable структуры данных и библиотеки для работы с ними (например, [Immutable.js](https://immutable-js.github.io/immutable-js/)). Однако, когда мы создаем наблюдения за объектом через публичные методы V4 (декораторы `@watch`, `@field` и т. д., а также метод `.watch`), то V4 автоматически создаст для нас копию объекта и передаст функции обработчику уже разные ссылки:
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  a: number[] = [];
+
+  created() {
+    this.watch('a', (newValue, oldValue) => {
+      console.log(newValue === oldValue); // false
+    });
+
+    this.a.push(1);
+  }
+}
+```
+
+Следует заметить, что V4 сделает копирование только при необходимости: 
+
+* Только для массивов и объектов;
+* Если параметр явно указан в функции обработчике:
+
+```ts
+import iBlock, { component, field } from 'super/i-block/i-block';
+export * from 'super/i-block/i-block';
+
+@component()
+export default class bExample extends iBlock {
+  @field()
+  a: number[] = [];
+
+  created() {
+    this.watch('a', fucntion (newValue) {
+      console.log(newValue === arguments[1]); // true
+    });
+
+    this.a.push(1);
+  }
+}
+```
+
+* Тип копирования (глубокое или нет) зависит от параметра `deep` метода наблюдения;
+* Копирование делается один раз для всех обработчиков.
+
 Параметры наблюдения можно настраивать передав объект как значение параметра `watch` (массив объектов также поддерживается):
 
 ```ts
