@@ -169,7 +169,7 @@ export default class bExample extends iBlock {
   // Делегируем клик по документу элементу button
   @watch({
     field: 'document:click', 
-    wrapper: (o, fn) => o.delegateElement('button', fn)
+    wrapper: (o, fn) => o.dom.delegateElement('button', fn)
   })
 
   onClick() {
