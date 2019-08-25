@@ -1,6 +1,6 @@
 [[/images/components/b-skeleton/skeleton.gif]]
 
-Компонент **b-skeleton** позволяет вам создавать скелетон лейаут, он является mono-компонентом и представляет собой только верстку, анимацию, базовые шейпы, лейауты скелетонов. С помощью этих базовых шейпов возможно строить более сложную структуру скелетона.
+Компонент **b-skeleton** позволяет вам создавать скелетон лейаут, он является моно-компонентом и представляет собой только верстку, анимацию, базовые шейпы, лейауты скелетонов. С помощью этих базовых шейпов возможно строить более сложную структуру скелетона.
 
 ### Базовые шейпы
 Включают в себя всего 2 фигуры, **rect** и **circle**:
@@ -91,3 +91,32 @@
 
 ### Готовим скелетон лейаут
 Для начала необходимо подключить наш монокомпонент к другому компоненту в котором мы хотим использоваться **b-skeleton**.
+В файле index.js компонента укажите **b-skeleton** как зависимость.
+```
+package('p-index')
+	.extends('i-dynamic-page')
+	.dependencies('b-skeleton');
+```
+
+В SS шаблоне компонента подключите моно-компонент.
+```
+- include 'base/b-skeleton/b-skeleton.ss'|b
+```
+
+Начинайте создавать скелетона
+```
+- namespace [%fileName%]
+
+- include 'super/i-dynamic-page'|b as placeholder
+- include 'base/b-skeleton/b-skeleton.ss'|b
+
+- template index() extends ['i-dynamic-page'].index
+
+	- block body
+		< template v-if = !isReady
+			+= self.getTpl('b-skeleton/')('row')
+				*
+					+= self.getTpl('b-skeleton/')('multiple', 10, 'rect')
+		< template v-else
+			Я загрузился!
+```
