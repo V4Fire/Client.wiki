@@ -114,9 +114,8 @@ package('p-index')
 
 	- block body
 		< template v-if = !isReady
-			+= self.getTpl('b-skeleton/')('row')
-				*
-					+= self.getTpl('b-skeleton/')('multiple', 10, 'rect')
+			+= self.getTpl('b-skeleton/')('section')
+
 		< template v-else
 			Я загрузился!
 ```
