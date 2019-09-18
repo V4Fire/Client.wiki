@@ -2,7 +2,11 @@
 
 ### Режим slider
 
+[[/images/components/b-slider/slider-mode-slider.gif]]
+
 ### Режим scroll
+
+[[/images/components/b-slider/slider-mode-scroll.gif]]
 
 ### Используем b-slider
 
