@@ -88,7 +88,7 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 Скорее всего вы не будете использовать его напрямую, необходимость использовать публичное апи напрямую может возникнуть только в очень редких случаях.
 
 | Метод | Описание |
-| --- | ---- |
+| ---- | ---- |
 | `setInstance(instance: ObserverStrategy): void` | Устанавливает adaptee для адаптера. |
 | `isMutation(instance: ObserverStrategy) :boolean` | Является ли переданная стратегия Mutation Observer стратегией. |
 | `isIntersection(instance: ObserverStrategy): boolean` | Является ли переданная стратегия Intersection Observer стратегией. |
@@ -97,7 +97,7 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 | `deactivate(group: string): void` | Приостанавливает отслеживание указанной группы элементов. |
 | `stopObserve(el: HTMLElement): boolean` | Останавливает отслеживание элемента и в зависимости от `removeStrategy` либо деактивирует элемент, либо удаляет с помощью метода `remove`. |
 | `remove(el: HTMLElement): boolean` | Удаляет из таблицы элементов **in-view**. Вернет `false` если нет adaptee или элемент не отслеживался. |
-| `check(–): void` | \[Mutation Strategy\] Проверяет вхождение элементов в зону видимости. |
+| `check(): void` | \[Mutation Strategy\] Проверяет вхождение элементов в зону видимости. |
 | `recalculate(deffer: boolean): void` | \[Mutation Strategy\] Перестроит карту позиций элементов, если `deffer` установлено в `true` то пересчет будет вызван с задержкой через [Async.setTimeout](https://github.com/V4Fire/Client/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-Async). |
 | `call(observable: ObservableElement): void` | Вызовет `callback`функцию. Вызов этого метода - единственный правильный способ засчитать просмотр элемента вручную. |
 | `get(el: HTMLElement): CanUndef<ObservableElement>` | Вернет объект параметров обозреваемого элемента. |
