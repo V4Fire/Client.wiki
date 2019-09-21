@@ -87,28 +87,19 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 
 Скорее всего вы не будете использовать его напрямую, необходимость использовать публичное апи напрямую может возникнуть только в очень редких случаях.
 
-| Метод | Аргументы | Возвращает | Описание |
-| -- | -- | -- | ----------- |
-| `setInstance` | `instance: ObserverStrategy` | `void` | Устанавливает adaptee для адаптера. |
-| `isMutation` | `instance: ObserverStrategy` | `boolean` | Является ли переданная стратегия Mutation Observer стратегией. |
-| `isIntersection` | `instance: ObserverStrategy` | `boolean` | Является ли переданная стратегия Intersection Observer стратегией. |
-| `observe` | `el: HTMLElement, opts: InitOptions` | `ObservableElement \| false` | Начинает отслеживать появление элемента в области видимости, вернет `false` если элемент уже отслеживается или у адаптера нет adaptee. |
-| `activate` | `group: string` | `void` | Возобновляет отслеживание указанной группы элементов. |
-| `deactivate` | `group: string` | `void` | Приостанавливает отслеживание указанной группы элементов. |
-| `stopObserve` | `el: HTMLElement` | `boolean` | Останавливает отслеживание элемента и в зависимости от `removeStrategy` либо деактивирует элемент, либо удаляет с помощью метода `remove`. |
-| `remove` | `el: HTMLElement` | `boolean` | Удаляет из таблицы элементов **in-view**. Вернет `false` если нет adaptee или элемент не отслеживался. |
-| `check` | `–` | `void` | \[Mutation Strategy\] Проверяет вхождение элементов в зону видимости. |
-| `recalculate` | `deffer: boolean` | `void` | \[Mutation Strategy\] Перестроит карту позиций элементов, если `deffer` установлено в `true` то пересчет будет вызван с задержкой через [Async.setTimeout](https://github.com/V4Fire/Client/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-Async). |
-| `call` | `observable: ObservableElement` | `void` | Вызовет `callback`функцию. Вызов этого метода - единственный правильный способ засчитать просмотр элемента вручную. |
-| `get` | `el: HTMLElement` | `CanUndef<ObservableElement>` | Вернет объект параметров обозреваемого элемента. |
-
-
-#### setInstance
-Аргументы: `instance: ObserverStrategy`
-
-Возвращает: `void`
-
-Описание: Устанавливает adaptee для адаптера.
-
+| Интерфейс | Описание |
+| -- | ----------- |
+| `setInstance(instance: ObserverStrategy): void` | Устанавливает adaptee для адаптера. |
+| `isMutation(instance: ObserverStrategy) :boolean` | Является ли переданная стратегия Mutation Observer стратегией. |
+| `isIntersection(instance: ObserverStrategy): boolean` | Является ли переданная стратегия Intersection Observer стратегией. |
+| `observe(el: HTMLElement, opts: InitOptions): ObservableElement \| false` | Начинает отслеживать появление элемента в области видимости, вернет `false` если элемент уже отслеживается или у адаптера нет adaptee. |
+| `activate(group: string): void` | Возобновляет отслеживание указанной группы элементов. |
+| `deactivate(group: string): void` | Приостанавливает отслеживание указанной группы элементов. |
+| `stopObserve(el: HTMLElement): boolean` | Останавливает отслеживание элемента и в зависимости от `removeStrategy` либо деактивирует элемент, либо удаляет с помощью метода `remove`. |
+| `remove(el: HTMLElement): boolean` | Удаляет из таблицы элементов **in-view**. Вернет `false` если нет adaptee или элемент не отслеживался. |
+| `check(–): void` | \[Mutation Strategy\] Проверяет вхождение элементов в зону видимости. |
+| `recalculate(deffer: boolean): void` | \[Mutation Strategy\] Перестроит карту позиций элементов, если `deffer` установлено в `true` то пересчет будет вызван с задержкой через [Async.setTimeout](https://github.com/V4Fire/Client/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-Async). |
+| `call(observable: ObservableElement): void` | Вызовет `callback`функцию. Вызов этого метода - единственный правильный способ засчитать просмотр элемента вручную. |
+| `get(el: HTMLElement): CanUndef<ObservableElement>` | Вернет объект параметров обозреваемого элемента. |
 
 ### Становимся мастерами in-view
