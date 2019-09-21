@@ -73,10 +73,8 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 | onLeave | `Function` | `undefined` | Функция, которая будет вызвана, если элемент стал виден в области видимости на меньший процент чем задано в `threshold`. |
 | once | `boolean` | `undefined` | \[Модификатор\] Если значение установленно в `true` то после того как `callback` был вызван наблюдение за элементом прекратиться (поведение изменчиво в зависимости от `removeStrategy`). |
 | removeStrategy | `'remove' \| 'deactivate'` | `'remove'` | Как должно прекращаться наблюдение за элементом. В случае `remove` после того как `callback` был вызван `in-view` полностью перестанет отслеживать элемент и удалит ссылку на элемент. В случае с `deactivate` директива `in-view` перестанет отслеживать элемент но возобновить отслеживание можно в любой момент времени с помощью метода `InView.activate('groupName')`. |
-
-
-
-
-
+| group | `string` | `'inView-base'` | К какой группе отнести элемент, после с помощью этой группы можно активировать/деактивировать наблюдение. |
+| root | `(() => HTMLElement) | HTMLElement` | `undefined` | Относительно какого элемента строить карту положений элементов для Mutation Strategy. Для Intersection Observer можно [прочесть здесь](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-root) |
+| handleTransitionEnd | `boolean` | `undefined` | \[Mutation Observer Strategy\] Если установлено в `true` то на обозреваемый элемент будет установлен обработчик события `transitionend` и в этом обработчике дополнительно будет вызвана проверка положений элементов. |
 
 ### Становимся мастерами in-view
