@@ -45,7 +45,8 @@ import { InView } from 'core/component/directives/in-view';
 export default class bFullScreenView extends iBlock implements iLockPageScroll {
 	@hook('mounted')
 	initInView(): void {
-		// InView может не иметь adaptee если отсутствует поддержка Mutation Observer и Intersection Observer
+		// InView может не иметь adaptee если отсутствует
+		// поддержка Mutation Observer и Intersection Observer
 		if (!InView) {
 			return;
 		}
