@@ -69,12 +69,17 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 | threshold | `number` | `1` | Число, указывающее, при каком проценте видимости целевого элемента должен сработать `callback`. Например threshold установлено в значение 0.25, в этом случае `callback` функция будет вызываться при появлении в зоне видимости каждый 25% целевого элемента. |
 | callback | `Function` | `undefined` | Функция, которая будет вызвана, если элемент преодолел процент видимости заданный в `threshold` и был в области видимости отрезок времени заданный в `delay`. |
 | delay | `number` | `0` | Время в мс. которое должен быть элемент в области видимости чтобы была вызвана функция переданная в `callback`. |
+| timeout | `number` | `0` | \[Deprecated\] используйте delay. |
+| polling | `boolean` | `undefined` | \[Mutation Strategy\] Если значение `true` то будет использоваться [стратегия опроса](https://github.com/V4Fire/Client/wiki/in%E2%80%91view#%D0%A1%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%8F-polling). |
 | onEnter | `Function` | `undefined` | Функция, которая будет вызвана, если элемент преодолел процент видимости заданный в `threshold`. |
 | onLeave | `Function` | `undefined` | Функция, которая будет вызвана, если элемент стал виден в области видимости на меньший процент чем задано в `threshold`. |
 | once | `boolean` | `undefined` | \[Модификатор\] Если значение установленно в `true` то после того как `callback` был вызван наблюдение за элементом прекратиться (поведение изменчиво в зависимости от `removeStrategy`). |
 | removeStrategy | `'remove' \| 'deactivate'` | `'remove'` | Как должно прекращаться наблюдение за элементом. В случае `remove` после того как `callback` был вызван `in-view` полностью перестанет отслеживать элемент и удалит ссылку на элемент. В случае с `deactivate` директива `in-view` перестанет отслеживать элемент но возобновить отслеживание можно в любой момент времени с помощью метода `InView.activate('groupName')`. |
 | group | `string` | `'inView-base'` | К какой группе отнести элемент, после с помощью этой группы можно активировать/деактивировать наблюдение. |
 | root | `(() => HTMLElement) \| HTMLElement` | `undefined` | Относительно какого элемента строить карту положений элементов для Mutation Strategy. Для Intersection Observer можно [прочесть здесь](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-root) |
-| handleTransitionEnd | `boolean` | `undefined` | \[Mutation Observer Strategy\] Если установлено в `true` то на обозреваемый элемент будет установлен обработчик события `transitionend` и в этом обработчике дополнительно будет вызвана проверка положений элементов. |
+| count | `(() => boolean) \| boolean` | `undefined` | Функция, которая будет вызвана перед вызовом `callback` и если она вернет результат отличный от `true` то `callback` не будет вызван. |
+| wait | `(() => boolean)` | `undefined` | Функция, которая будет опрашиваться раз в 100 мс. и если эта функция возвращает результат отличный от `true` отслеживание элемента не начнется. |
+| handleTransitionEnd | `boolean` | `undefined` | \[Mutation Strategy\] Если установлено в `true` то на обозреваемый элемент будет установлен обработчик события `transitionend` и в этом обработчике дополнительно будет вызвана проверка положений элементов. |
+| trackVisibility | `boolean` | `undefined` | \[Intersection Strategy\] Если установлено в `true` то будет отслеживать действительная видимость элемента, работает только для [Intersection Observer v2](https://w3c.github.io/IntersectionObserver/v2/#dom-intersectionobserver-trackvisibility). |
 
 ### Становимся мастерами in-view
