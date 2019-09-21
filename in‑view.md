@@ -88,9 +88,9 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 Скорее всего вы не будете использовать его напрямую, необходимость использовать публичное апи напрямую может возникнуть только в очень редких случаях.
 
 | Метод | Описание |
-| ------ | ---- |
+| ---- | ---- |
 | `setInstance(instance: ObserverStrategy): void` | Устанавливает adaptee для адаптера. |
-| `isMutation(instance: ObserverStrategy) :boolean` | Является ли переданная стратегия Mutation Observer стратегией. |
+| `isMutation(instance: ObserverStrategy): boolean` | Является ли переданная стратегия Mutation Observer стратегией. |
 | `isIntersection(instance: ObserverStrategy): boolean` | Является ли переданная стратегия Intersection Observer стратегией. |
 | `observe(el: HTMLElement, opts: InitOptions): ObservableElement \| false` | Начинает отслеживать появление элемента в области видимости, вернет `false` если элемент уже отслеживается или у адаптера нет adaptee. |
 | `activate(group: string): void` | Возобновляет отслеживание указанной группы элементов. |
