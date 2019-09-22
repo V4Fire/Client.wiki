@@ -26,4 +26,4 @@
 
 ## Директивы
 
-1. [in-view](https://github.com/V4Fire/Client/wiki/in%E2%80%91view)
+1. [in-view](https://github.com/V4Fire/Client/wiki/%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%B0-in%E2%80%91view)
