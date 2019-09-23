@@ -24,6 +24,10 @@
 
 1. [Проведение экспериментов](https://github.com/V4Fire/Client/wiki/A-B-эксперименты)
 
+## Компоненты
+
+1. [b-skeleton](https://github.com/V4Fire/Client/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82-b%E2%80%91skeleton)
+
 ## Директивы
 
 1. [in-view](https://github.com/V4Fire/Client/wiki/%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%B0-in%E2%80%91view)
