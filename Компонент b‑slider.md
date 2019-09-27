@@ -69,8 +69,8 @@ package('p-index')
 
 | Свойство | Описание |
 | ---- | ---- |
-| `current` | Текущий слайд. |
-| `contentLength` | Количество элементов внутри блока со слайдами. |
-| `content` | Ссылка на DOM узел блока со слайдами. |
-| `isSlider` | True если `mode === slider`. |
-| `currentOffset` | Текущий отступ в PX. |
+| `get current(): number` | Текущий слайд. |
+| `get contentLength(): number` | Количество элементов внутри блока со слайдами. |
+| `get currentOffset(): number` | Текущий отступ в PX. |
+| `get content(): CanUndef<HTMLElement>` | Ссылка на DOM узел блока со слайдами. |
+| `get isSlider(): boolean` | True если `mode === slider`. |
