@@ -58,7 +58,7 @@ package('p-index')
 | -- | --- | --- | ----------- |
 | `mode` | `'scroll' \| 'slider'` | `slider` | Режим работы слайдера. |
 | `option` | `string` | `undefined` | Какой компонент должен использоваться как слайды. |
-| `optionKey` | `string \| ((el: unknown, i: number) => string)` | `undefined` | Уникальный ключ для директивый `v-for`. |
+| `optionKey` | `string \| ((el: unknown, i: number) => string)` | `undefined` | Уникальный ключ для директивы `v-for`. |
 | `optionProps` | `Dictionary \| ((el: unknown, i: number) => Dictionary)` | `undefined` | Параметры для компонента определенного в `option` |
 | `dynamicHeight` | `boolean` | `false` | `[Mode scroll]` Если `true` то высота слайдера будет расчитана автоматически, для расчета будет использоваться дополнительный элемент. |
 | `circular` | `boolean` | `false` | `[Mode slider]` Если `true` то при попытке пролистнуть последний слайд на следующий, слайдер прокрутиться к самому первому слайду. |
