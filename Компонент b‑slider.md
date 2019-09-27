@@ -60,7 +60,17 @@ package('p-index')
 | `align` | `'start' \| 'center' \| 'end' \| 'none'` | `center` | `[Mode slider]` Как должен выравниваться элемент когда слайдер был прокручен к нему. |
 | `alignFirstToStart` | `boolean` | `true` | `[Mode slider]` Если true, то при выравнивании первого слайда будет игнорироваться значение `align` и первый элемент будет смещен к началу блока. |
 
-### Свойства компонента
-
-
 ### Публичное АПИ
+
+| Метод | Описание |
+| ---- | ---- |
+| `slideTo(index: number, animate: boolean = false): Promise<boolean>` | `[Mode slider]` Переходит к указаному слайду. |
+| `moveSlide(dir: -1 | 0 | 1): boolean` | `[Mode slider]` Двигает слайдер в указанную сторону (-1 – предыдущий, 1 – следующий) |
+
+| Свойство | Описание |
+| ---- | ---- |
+| `current` | Текущий слайд. |
+| `contentLength` | Количество элементов внутри блока со слайдами. |
+| `content` | Ссылка на DOM узел блока со слайдами. |
+| `isSlider` | True если `mode === slider`. |
+| `currentOffset` | Текущий отступ в PX. |
