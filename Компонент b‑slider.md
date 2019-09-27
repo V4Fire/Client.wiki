@@ -70,7 +70,7 @@ package('p-index')
 | Метод | Описание |
 | ---- | ---- |
 | `slideTo(index: number, animate: boolean = false): Promise<boolean>` | `[Mode slider]` Переходит к указаному слайду. |
-| `moveSlide(dir: -1 \| 0 \| 1): boolean` | `[Mode slider]` Двигает слайдер в указанную сторону (-1 – предыдущий, 1 – следующий) |
+| `moveSlide(dir: -1 \| 1): boolean` | `[Mode slider]` Двигает слайдер в указанную сторону (-1 – предыдущий, 1 – следующий) |
 
 | Свойство | Описание |
 | ---- | ---- |
