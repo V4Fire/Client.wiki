@@ -28,7 +28,7 @@ runtime() {
 Устанавливаем директиву на элемент:
 
 ```
-< .&__class v-in-view.once = { &
+< .&__class v-in-view = { &
 	threshold: 0.7,
 	delay: 2000,
 	callback: () => emit('elementInViewport'),
@@ -61,6 +61,23 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 		})
 	}
 }
+```
+
+Директива так же может принимать массив параметров, правда в таком случае стоит помнить что `threshold` должен быть
+разным для каждого из объектов.
+
+```
+< .&__class v-in-view = [{ &
+	threshold: 0.7,
+	delay: 2000,
+	callback: () => emit('elementInViewport'),
+	onEnter: () => emit('elementEnterViewport'),
+	onLeave: () => emit('elementLeaveViewport')
+}, {
+	threshold: 0.5,
+	delay: 1000,
+	callback: () => emit('halfElementInviewport')
+}] .
 ```
 
 ### Параметры директивы
