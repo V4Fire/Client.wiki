@@ -79,3 +79,12 @@ package('p-index')
 | `get currentOffset(): number` | Текущий отступ в PX. |
 | `get content(): CanUndef<HTMLElement>` | Ссылка на DOM узел блока со слайдами. |
 | `get isSlider(): boolean` | True если `mode === slider`. |
+
+### События компонента
+
+| Событие | Описание |
+| ---- | ---- |
+| `swipeStart()` | Начали двигать слайдер. |
+| `swipeEnd(dir: -1 \| 0 \| 1, isChanged: boolean)` | Закончили двигать слайдер. |
+| `updateState()` | Обновилось содержимое блока конента (обновилось DOM дерево). |
+
