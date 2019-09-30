@@ -5,7 +5,29 @@
 Стратегия `mutation` будет смотреть за мутациями DOM дерева внутри элемента слота `content` с аттрибутом `b-switcher-content` и когда внутри элемента с аттрибутом `b-switcher-content` будет хотя бы один дочерний
 элемент – стратегия вернет `true` и сможет спрятать placholder.
 
-Например у нас есть компонент которому после того как он готов вставляем картинку в DOM дерево, не мутируя при этом Vue.
+Использовать эту стратегию стоит когда компонент мутирует DOM в обход `Vue`. Ниже пример:
+
+```
+- namespace [%fileName%]
+
+- include 'super/i-data'|b as placeholder
+- include 'base/b-skeleton/b-skeleton.ss'|b
+
+- template index() extends ['i-data'].index
+
+	- block body
+		< b-switcher &
+			:resolve = ['mutation'] |
+			:animation = 'fade'
+		.
+			< template #placeholder
+				+= self.getTpl('b-skeleton/')('row')
+					*
+						+= self.getTpl('b-skeleton/')('rect', {animation: 'm'})
+
+			< template #content = o
+				< .&__test -switcher-content | ref = target
+```
 
 ```ts
 @component()
