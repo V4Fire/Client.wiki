@@ -2,6 +2,31 @@
 
 ### Стратегия mutation
 
+Стратегия `mutation` будет смотреть за мутациями DOM дерева внутри элемента слота `content` с аттрибутом `b-switcher-content` и когда внутри элемента с аттрибутом `b-switcher-content` будет хотя бы один дочерний
+элемент – стратегия вернет `true` и сможет спрятать placholder.
+
+Например у нас есть компонент которому после того как он готов вставляем картинку в DOM дерево, не мутируя при этом Vue.
+
+```ts
+@component()
+class AwesomeClass extends iBlock {
+	@hook('mounted')
+	@wait('ready')
+	async updateTarget(): CanPromise<void> {
+		await this.async.sleep(1200);
+
+		const {target} = this.$refs,
+			t = document.createElement('img');
+
+		t.src = 'https://fakeimg.pl/200x200';
+		t.onload = () => target.appendChild(t);
+	}
+}
+```
+В этом случае `placeholder` будет спрятан после того как будет загружена и вставлена в DOM картинка.
+
+[[/images/components/b-content-switcher/mutation.gif]]
+
 ### Стратегия ready
 
 ### Стратегия semaphore
