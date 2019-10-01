@@ -61,7 +61,7 @@ class AwesomeClass extends iBlock {
 | `resolve` | `Array<'semaphore' \| 'mutation' \| 'components'>` | `undefined` | Массив стратегий, которые решают, может ли скрыться `placeholder` и показаться `content`. |
 | `resolveStrategy` | `'every' \| 'some'` | `every` | Если установлено в `every`, контент будет показать тогда, когда все стратегии переданные в `resolve` будут возвращать `true`. Если установлено в `some` контент отобразиться тогда, когда хотя бы одна из стратегий будут возвращать `true`. |
 | `resolveOnce` | `boolean` | `false` | Если установлено в `true` то `placeholder` может быть показан опять если стратегия вернула `false`. |
-| `semaphoreKeys` | `Dictionary<unknown>` | `undefined` | Ключи, которые должны возвращать `true,` для стратегии `semaphore`. |
+| `semaphoreKeys` | `Dictionary<unknown>` | `undefined` | Ключи, которые должны возвращать `true`, для стратегии `semaphore`. |
 | `animation` | `'none' \| 'fade'` | `none` | Анимация переключения между `placeholder` и `content`. |
 
 ### Публичное АПИ
