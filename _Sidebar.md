@@ -26,9 +26,11 @@
 
 ## Компоненты
 
+1. [b-slider](https://github.com/V4Fire/Client/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82-b%E2%80%91slider)
+
 1. [b-skeleton](https://github.com/V4Fire/Client/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82-b%E2%80%91skeleton)
 
-1. [b-slider](https://github.com/V4Fire/Client/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82-b%E2%80%91slider)
+1. [b-content-switcher](https://github.com/V4Fire/Client/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82-b%E2%80%91content%E2%80%91switcher)
 
 ## Директивы
 
