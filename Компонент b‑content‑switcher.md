@@ -69,7 +69,7 @@ class AwesomeClass extends iBlock {
 
 | Метод | Описание |
 | ---- | ---- |
-| `setSemaphoreKeyState(prop: string | number | symbol, value: boolean): boolean` | Устанавливает готовность переданного ключа. |
+| `setSemaphoreKeyState(prop: string \| number \| symbol, value: boolean): boolean` | Устанавливает готовность переданного ключа. |
 | `showPlaceholder(): boolean` | Прячет `content`, отображает `placeholder`, игнорируя состояние готовности стратегий. |
 | `hidePlaceholder(): boolean` | Прячет `placeholder`, отображает `content`, игнорируя состояние готовности стратегий. |
 
