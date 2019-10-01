@@ -1,8 +1,8 @@
-Компонент **b-content-switcher** реализует переключение между 2 элементами, он имеет 2 [слота](https://ru.vuejs.org/v2/guide/components-slots.html) `placeholder` и `content`, все, что вы поместите в слот `placeholder`, будет отображаться до тех пор, пока указанные как параметры стратегии не будут возвращать `true`, подробнее о этих стратегиях расскзывается ниже. Компонент может понадобиться вам когда необходимо показывать какую-то заглушку до тех пор, пока загружаются данные внутри блока `content`.
+Компонент **b-content-switcher** реализует переключение между 2 элементами, он имеет 2 [слота](https://ru.vuejs.org/v2/guide/components-slots.html) `placeholder` и `content`, все что вы поместите в слот `placeholder` будет отображаться до тех пор, пока указанные как параметры стратегии не будут возвращать `true`, подробнее о этих стратегиях расскзывается ниже.`content`.
 
 ### Стратегия mutation
 
-Стратегия `mutation` будет смотреть за мутациями DOM дерева внутри элемента слота `content` с аттрибутом `b-switcher-content` и когда внутри элемента с аттрибутом `b-switcher-content` будет хотя бы один дочерний
+Стратегия `mutation` будет смотреть за изменением DOM дерева внутри элемента (который находится в слоте `content`) с аттрибутом `data-switcher-content` и когда внутри элемента с аттрибутом `data-switcher-content` будет хотя бы один дочерний
 элемент – стратегия вернет `true` и сможет спрятать placholder.
 
 Использовать эту стратегию стоит когда компонент мутирует DOM в обход `Vue`. Ниже пример:
@@ -59,19 +59,19 @@ class AwesomeClass extends iBlock {
 
 | Имя | Тип | Базовое | Описание |
 | -- | --- | --- | ----------- |
-| `resolve` | `Array<'semaphore' \| 'mutation' \| 'components'>` | `undefined` | Массив стратегий которые решают может ли скрыться `placeholder` и показаться `content`. |
-| `resolveStrategy` | `'every' \| 'some'` | `every` | Если установлено в `every`, контент будет показать тогда, когда все стратегии переданные в `resolve` будут возвращать `true`. Если установлено в `some` контент отобразиться тогда, когда Хотя бы одна из стратегий будут возвращать `true`. |
+| `resolve` | `Array<'semaphore' \| 'mutation' \| 'components'>` | `undefined` | Массив стратегий, которые решают, может ли скрыться `placeholder` и показаться `content`. |
+| `resolveStrategy` | `'every' \| 'some'` | `every` | Если установлено в `every`, контент будет показать тогда, когда все стратегии переданные в `resolve` будут возвращать `true`. Если установлено в `some` контент отобразиться тогда, когда хотя бы одна из стратегий будут возвращать `true`. |
 | `resolveOnce` | `boolean` | `false` | Если установлено в `true` то `placeholder` может быть показан опять если стратегия вернула `false`. |
 | `semaphoreKeys` | `Dictionary<unknown>` | `undefined` | Ключи, которые должны возвращать `true,` для стратегии `semaphore`. |
-| `animation` | `'none' \| 'fade'` | `none` | Анимация переключения состояния отображения. |
+| `animation` | `'none' \| 'fade'` | `none` | Анимация переключения между `placeholder` и `content`. |
 
 ### Публичное АПИ
 
 | Метод | Описание |
 | ---- | ---- |
-| `setSemaphoreKeyState(prop: string \| number \| symbol, value: boolean): boolean` | Устанавливает готовность переданного ключа. |
-| `showPlaceholder(): boolean` | Прячет `content`, отображает `placeholder`, игнорируя состояние готовности стратегий. |
-| `hidePlaceholder(): boolean` | Прячет `placeholder`, отображает `content`, игнорируя состояние готовности стратегий. |
+| `setSemaphoreKeyState(prop: string \| number \| symbol, value: boolean): boolean` | Устанавливает состояние переданного ключа. |
+| `showPlaceholder(): boolean` | Прячет `content`, отображает `placeholder`, игнорирует состояние готовности стратегий. |
+| `hidePlaceholder(): boolean` | Прячет `placeholder`, отображает `content`, игнорирует состояние готовности стратегий. |
 
 | Свойство | Описание |
 | ---- | ---- |
