@@ -43,7 +43,11 @@ class AwesomeClass extends iBlock {
 
 ### Стратегия ready
 
+В этой стратегии для скрытия `placeholder` необходимо чтобы все компоненты внутри блока `data-switcher-content` перешли в [статус `ready`](https://github.com/V4Fire/Client/wiki/%D0%96%D0%B8%D0%B7%D0%BD%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9-%D1%86%D0%B8%D0%BA%D0%BB-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D0%B0.-%D0%94%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B-@hook-%D0%B8-@wait#%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D0%B0)
+
 ### Стратегия semaphore
+
+В этой стратегии для скрытия `placeholder` необходимо чтобы все значения переданные в `semaphoreKeys` имели значение `true`, для того, чтобы переключить значения, необходимо использовать специальный метод `setSemaphoreKeyState`.
 
 ### Переключение вручную
 
@@ -51,4 +55,32 @@ class AwesomeClass extends iBlock {
 
 [[/images/components/b-content-switcher/manual.gif]]
 
-### Используем b-switcher
+### Параметры компонента
+
+| Имя | Тип | Базовое | Описание |
+| -- | --- | --- | ----------- |
+| `resolve` | `Array<'semaphore' \| 'mutation' \| 'components'>` | `undefined` | Массив стратегий которые решают может ли скрыться `placeholder` и показаться `content`. |
+| `resolveStrategy` | `'every' \| 'some'` | `every` | Если установлено в `every`, контент будет показать тогда, когда все стратегии переданные в `resolve` будут возвращать `true`. Если установлено в `some` контент отобразиться тогда, когда Хотя бы одна из стратегий будут возвращать `true`. |
+| `resolveOnce` | `boolean` | `false` | Если установлено в `true` то `placeholder` может быть показан опять если стратегия вернула `false`. |
+| `semaphoreKeys` | `Dictionary<unknown>` | `undefined` | Ключи, которые должны возвращать `true,` для стратегии `semaphore`. |
+| `animation` | `'none' \| 'fade'` | `none` | Анимация переключения состояния отображения. |
+
+### Публичное АПИ
+
+| Метод | Описание |
+| ---- | ---- |
+| `setSemaphoreKeyState(prop: string | number | symbol, value: boolean): boolean` | Устанавливает готовность переданного ключа. |
+| `showPlaceholder(): boolean` | Прячет `content`, отображает `placeholder`, игнорируя состояние готовности стратегий. |
+| `hidePlaceholder(): boolean` | Прячет `placeholder`, отображает `content`, игнорируя состояние готовности стратегий. |
+
+| Свойство | Описание |
+| ---- | ---- |
+| `get contentLength(): number` | Количество DOM узлов внутри `content`. |
+| `get content(): CanPromise<HTMLElement>` | Ссылка на DOM узел который содержит контент. |
+
+### События компонента
+
+| Событие | Описание |
+| ---- | ---- |
+| `change(isHidden: boolean)` | Изменение состояния готовности стратегий. |
+| `contentMutation()` | Изменение контента внутри блока с контентом. |
