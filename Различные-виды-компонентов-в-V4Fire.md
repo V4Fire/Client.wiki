@@ -336,10 +336,10 @@ this.provide.elClasses('b-mono', { ... });
 
 - template index() extends ['i-block'].index
   - block body
-    += getTpl('b-mono.index')()
+    += self.getTpl('b-mono.index')()
 
     /// Или, если наш шаблон называется index, то можно написать
-    += getTpl('b-mono/')()
+    += self.getTpl('b-mono/')()
 ```
 
 Разумеется, шаблонам можно передавать параметры, вкладывать в них шаблоны и т. д. (подробнее смотрите в документации [Snakeskin](http://snakeskintpl.github.io/docs/index-ru.html)).
@@ -366,7 +366,7 @@ this.provide.elClasses('b-mono', { ... });
 
 - template index() extends ['i-block'].index
   - block body
-    += getTpl('b-mono/')(1, 2)
+    += self.getTpl('b-mono/')(1, 2)
       < .&__slot
         Hello!
 ```
