@@ -51,7 +51,7 @@ export default class bFullScreenView extends iBlock implements iLockPageScroll {
 			return;
 		}
 
-		InView.observer(this.$el, {
+		InView.observe(this.$el, {
 			threshold: 0.7,
 			delay: 2000,
 			once: true,
