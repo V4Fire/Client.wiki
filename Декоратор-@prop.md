@@ -143,7 +143,7 @@ export default class bInput extends iBlock {
   @prop(String)
   initialValue: string = '';
 
-  @prop({
+  @field({
     type: String,
     init: (o) => o.sync.link('initialValue', (v) => v)
   })
