@@ -138,7 +138,7 @@ import iBlock, { component, field, system } from 'super/i-block/i-block';
 export * from 'super/i-block/i-block';
 
 export const
-  $$ = symbolGenerator ();
+  $$ = symbolGenerator();
 
 @component()
 export default class bExample extends iBlock {
